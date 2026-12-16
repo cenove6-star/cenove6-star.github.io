@@ -3,342 +3,375 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070708">
+  <meta name="theme-color" content="#0A0C12">
   <title>Brilhus Garage — Vitrificação e Estética Automotiva · Franca, SP</title>
-  <meta name="description" content="Vitrificação cerâmica, polimento técnico, lavagem detalhada e higienização para carros e motos em Franca/SP. Monte seu pedido de orçamento pelo WhatsApp.">
+  <meta name="description" content="Leve o brilho do seu carro ou moto ao máximo. Vitrificação cerâmica, polimento técnico, detalhamento de motos e higienização em Franca/SP.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
+  <!-- Minimalist Top Navigation -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#topo" translate="no">
-        <span class="brand-name">BRILHUS GARAGE</span>
-      </a>
+      <a class="brand" href="#topo" translate="no">BRILHUS GARAGE</a>
 
       <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#topo">Início</a>
         <a href="#vitrificacao">Vitrificação</a>
-        <a href="#veiculos">Carros e motos</a>
-        <a href="#orcamento">Orçamento</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#orcamento">Contato</a>
       </nav>
 
-      <a class="header-cta" href="https://wa.me/5516992306983?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Brilhus%20Garage%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">
-        <span>WhatsApp</span>
-        <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M7 17 17 7"/>
-          <path d="M8 7h9v9"/>
-        </svg>
-      </a>
+      <div class="header-right">
+        <a class="btn-white-pill header-cta" href="#orcamento">Pedir orçamento</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Menu móvel" hidden>
+      <a href="#topo">Início</a>
+      <a href="#vitrificacao">Vitrificação</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#orcamento">Pedir orçamento</a>
+    </nav>
   </header>
 
   <main id="conteudo">
-    <!-- Full-Bleed Cinematic Showroom Hero -->
+    <!-- Hero Showcase with Cobalt Spotlight & Split-Gloss Studio Car -->
     <section id="topo" class="hero">
-      <div class="hero-backdrop" aria-hidden="true">
-        <img
-          src="./assets/hero-vitrificacao.webp"
-          alt="Carro escuro recém-vitrificado em estúdio de estética automotiva sob barras de luz no teto"
-          width="1344"
-          height="756"
-          fetchpriority="high"
-          decoding="async"
-        >
-        <div class="hero-vignette"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-top">
+        <p class="hero-kicker">VITRIFICAÇÃO &amp; ESTÉTICA AUTOMOTIVA · FRANCA, SP</p>
+        <h1 class="hero-title">LEVE O BRILHO DO SEU<br>VEÍCULO AO MÁXIMO</h1>
+        <p class="hero-lead">
+          Cansado de pintura opaca, riscos de lavagem e brilho que não dura? Vitrificação cerâmica, polimento técnico e detalhamento para carros e motos.
+        </p>
+        <a class="btn-cobalt-pill" href="#orcamento">Quero meu orçamento</a>
       </div>
 
-      <div class="container hero-layout">
-        <div class="hero-content">
-          <h1 class="hero-title">Brilho espelhado.<br>Proteção cerâmica.</h1>
-          <p class="hero-lead">
-            Vitrificação, polimento técnico e detalhamento de alto padrão para carros e motos em Franca/SP. Aqui o brilho não é promessa, é entrega.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn-gold" href="https://wa.me/5516992306983?text=Ol%C3%A1!%20Quero%20pedir%20um%20or%C3%A7amento%20de%20vitrifica%C3%A7%C3%A3o%20na%20Brilhus%20Garage." target="_blank" rel="noopener noreferrer">
-              <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
-              </svg>
-              <span>Pedir orçamento no WhatsApp</span>
-            </a>
-            <a class="btn-ghost" href="#veiculos">Ver carros e motos</a>
-          </div>
-        </div>
-
-        <dl class="hero-specs">
-          <div>
-            <dt>Destaque</dt>
-            <dd>Vitrificação cerâmica</dd>
-          </div>
-          <div>
-            <dt>Atendimento</dt>
-            <dd>Carros e motos</dd>
-          </div>
-          <div>
-            <dt>Estúdio</dt>
-            <dd>Franca, SP</dd>
-          </div>
-          <div>
-            <dt>Prévia</dt>
-            <dd>Fotos ilustrativas</dd>
-          </div>
-        </dl>
+      <div class="hero-stage">
+        <div class="hero-floor-glow" aria-hidden="true"></div>
+        <figure class="hero-vehicle-wrap">
+          <img
+            src="./assets/hero-split.webp"
+            alt="Carro esportivo de perfil em estúdio escuro mostrando transição de pintura fosca para pintura azul-cobalto vitrificada com brilho espelhado"
+            width="1376"
+            height="768"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </figure>
       </div>
     </section>
 
-    <!-- Vitrificação Flagship + Interactive Before/After Gloss Comparison -->
-    <section id="vitrificacao" class="ceramic" aria-labelledby="ceramic-heading">
-      <div class="container ceramic-grid">
-        <div class="ceramic-copy">
-          <h2 id="ceramic-heading">Vitrificação em destaque</h2>
-          <p class="section-lead">
-            Revestimento cerâmico aplicado sobre verniz tecnicamente preparado para entregar reflexão profunda, repelência à água e proteção duradoura no uso diário.
-          </p>
-
-          <dl class="ceramic-specs">
-            <div class="ceramic-row">
-              <dt>Profundidade de cor</dt>
-              <dd>Realça o brilho metálico e devolve nitidez de reflexo após o polimento de preparação.</dd>
-            </div>
-            <div class="ceramic-row">
-              <dt>Efeito hidrofóbico</dt>
-              <dd>Gotas escorrem com facilidade, reduzindo a aderência de poeira, lama e marcas de água.</dd>
-            </div>
-            <div class="ceramic-row">
-              <dt>Escudo diário</dt>
-              <dd>Cria uma camada protetora contra sol forte, chuva ácida, seiva e contaminações da estrada.</dd>
-            </div>
-          </dl>
+    <!-- Asymmetric Editorial Statement -->
+    <section id="vitrificacao" class="about-section" aria-labelledby="about-heading">
+      <div class="about-glow" aria-hidden="true"></div>
+      <div class="container about-grid">
+        <div class="about-heading-col">
+          <h2 id="about-heading" class="section-title">
+            VITRIFICAÇÃO E ESTÉTICA<br>PARA CARROS E MOTOS<br>DE TODAS AS MARCAS
+          </h2>
         </div>
 
-        <div class="compare-block">
-          <div class="compare-stage" id="compare-stage">
-            <img
-              class="compare-img compare-after"
-              src="./assets/vitrificacao-detalhe.webp"
-              alt="Pintura automotiva vitrificada com brilho espelhado e gotas de água cristalinas"
-              width="1200"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="compare-before-wrap" id="compare-before-wrap">
-              <img
-                class="compare-img compare-before"
-                src="./assets/vitrificacao-detalhe.webp"
-                alt=""
-                width="1200"
-                height="900"
-                loading="lazy"
-                decoding="async"
-                aria-hidden="true"
-              >
-            </div>
-
-            <span class="compare-tag tag-left" aria-hidden="true">SEM PROTEÇÃO</span>
-            <span class="compare-tag tag-right" aria-hidden="true">VITRIFICADO</span>
-
-            <div class="compare-divider" id="compare-divider" aria-hidden="true">
-              <span class="compare-knob">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m8 9-3 3 3 3"/>
-                  <path d="m16 9 3 3-3 3"/>
-                </svg>
-              </span>
-            </div>
-
-            <input
-              type="range"
-              id="compare-slider"
-              class="compare-range"
-              min="8"
-              max="92"
-              value="46"
-              aria-label="Comparar pintura sem proteção e pintura vitrificada"
-            >
-          </div>
-          <p class="compare-caption">Arraste o controle para comparar o acabamento · simulação visual sobre foto ilustrativa</p>
+        <div class="about-body-col">
+          <p>
+            Na Brilhus Garage, cada carro e cada moto passa por preparo cuidadoso do verniz antes de receber proteção cerâmica — unindo polimento técnico, detalhamento fino e acabamento pensado para durar.
+          </p>
+          <p>
+            Nosso foco é devolver profundidade de cor, toque liso e efeito hidrofóbico para proteger sua pintura contra sol forte, chuva e sujeira do dia a dia em Franca/SP.
+          </p>
+          <a
+            class="btn-cobalt-pill"
+            href="https://wa.me/5516992306983?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Brilhus%20Garage%20e%20quero%20saber%20mais%20sobre%20a%20vitrifica%C3%A7%C3%A3o%20para%20meu%20ve%C3%ADculo."
+            target="_blank"
+            rel="noopener noreferrer"
+          >Quero proteger meu veículo</a>
         </div>
       </div>
     </section>
 
-    <!-- Carros & Motos Atelier Switcher -->
-    <section id="veiculos" class="vehicles" aria-labelledby="veiculos-heading">
+    <!-- 2x3 Automotive Services Grid with Highlight Cobalt Card -->
+    <section id="servicos" class="services-section" aria-labelledby="servicos-heading">
       <div class="container">
-        <div class="vehicles-top">
-          <div>
-            <h2 id="veiculos-heading">Carros e motos</h2>
-            <p class="section-lead">
-              Alterne entre carros e motos para explorar os tratamentos disponíveis e selecionar direto para o orçamento.
-            </p>
-          </div>
+        <div class="services-head">
+          <h2 id="servicos-heading" class="section-title">SERVIÇOS PARA CARROS E MOTOS</h2>
 
-          <div class="vehicle-tabs" role="tablist" aria-label="Tipo de veículo">
-            <button
-              type="button"
-              role="tab"
-              id="tab-carro"
-              class="vehicle-tab"
-              aria-selected="true"
-              aria-controls="panel-veiculo"
-              data-vehicle="carro"
-            >
-              <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 17h14v-5l-2-4H7l-2 4v5Z"/>
-                <circle cx="7.5" cy="17.5" r="1.5"/>
-                <circle cx="16.5" cy="17.5" r="1.5"/>
-              </svg>
-              <span>Carros</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              id="tab-moto"
-              class="vehicle-tab"
-              aria-selected="false"
-              aria-controls="panel-veiculo"
-              data-vehicle="moto"
-              tabindex="-1"
-            >
-              <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="5.5" cy="16.5" r="3"/>
-                <circle cx="18.5" cy="16.5" r="3"/>
-                <path d="M8.5 16.5h4l3-6h2.5"/>
-                <path d="M10.5 10.5h4l-2 6"/>
-              </svg>
-              <span>Motos</span>
-            </button>
+          <div class="filter-pills" role="tablist" aria-label="Filtrar serviços por veículo">
+            <button type="button" role="tab" class="filter-pill is-active" aria-selected="true" data-filter="todos">Todos</button>
+            <button type="button" role="tab" class="filter-pill" aria-selected="false" data-filter="carro">Carros</button>
+            <button type="button" role="tab" class="filter-pill" aria-selected="false" data-filter="moto">Motos</button>
           </div>
         </div>
 
-        <div id="panel-veiculo" class="vehicle-stage" role="tabpanel" aria-labelledby="tab-carro">
-          <div class="vehicle-media">
-            <div class="vehicle-frame" id="vehicle-frame">
+        <div class="services-grid" id="services-grid">
+          <!-- Card 1: Vitrificação (Flagship) -->
+          <article class="service-card is-flagship" data-categories="carro moto">
+            <div class="card-media">
               <img
-                id="vehicle-img"
-                src="./assets/higienizacao.webp"
-                alt="Interior automotivo higienizado com bancos de couro escuros e acabamento fosco limpo"
+                src="./assets/vitrificacao-detalhe.webp"
+                alt="Pintura automotiva vitrificada com gotas de água e brilho espelhado"
                 width="1200"
                 height="900"
                 loading="lazy"
                 decoding="async"
               >
             </div>
-            <p id="vehicle-caption" class="vehicle-caption">
-              Cuidado completo por fora e por dentro para carros de passeio, SUVs, picapes e esportivos em Franca.
-            </p>
-          </div>
-
-          <ul id="service-list" class="service-rows" aria-live="polite">
-            <!-- Populated by script.js -->
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bespoke Concierge Configurator -->
-    <section id="orcamento" class="configurator" aria-labelledby="orcamento-heading">
-      <div class="container config-grid">
-        <div class="config-builder">
-          <h2 id="orcamento-heading">Monte seu orçamento</h2>
-          <p class="section-lead">
-            Escolha o veículo e o tratamento desejado. Em dois cliques sua mensagem sai pronta no WhatsApp da Brilhus Garage.
-          </p>
-
-          <form id="quote-form" class="config-form" novalidate>
-            <fieldset class="config-group">
-              <legend>01 · Tipo de veículo</legend>
-              <div class="tile-row tile-row-2" id="config-vehicles">
-                <button type="button" class="select-tile" data-config-vehicle="carro" aria-pressed="true">
-                  <span class="tile-title">Carro</span>
-                  <span class="tile-meta">Passeio, SUV ou picape</span>
-                </button>
-                <button type="button" class="select-tile" data-config-vehicle="moto" aria-pressed="false">
-                  <span class="tile-title">Moto</span>
-                  <span class="tile-meta">Esportiva, touring ou street</span>
-                </button>
-              </div>
-            </fieldset>
-
-            <fieldset class="config-group">
-              <legend>02 · Serviço principal</legend>
-              <div class="tile-row tile-row-services" id="config-services">
-                <!-- Populated dynamically by script.js -->
-              </div>
-            </fieldset>
-
-            <div class="config-group">
-              <label class="config-label" for="quote-model">03 · Modelo e ano (opcional)</label>
-              <input
-                id="quote-model"
-                name="model"
-                type="text"
-                autocomplete="off"
-                placeholder="Ex.: Corolla 2023, Hilux ou BMW S1000XR…"
-              >
-            </div>
-
-            <div class="config-submit-wrap">
-              <button type="submit" class="btn-gold btn-full">
-                <svg class="icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
-                </svg>
-                <span>Enviar pedido no WhatsApp</span>
+            <div class="card-content">
+              <span class="card-tag">DESTAQUE</span>
+              <h3>VITRIFICAÇÃO<br>CERÂMICA</h3>
+              <button type="button" class="card-action" data-select-service="Vitrificação cerâmica" data-select-vehicle="Carro">
+                Quero orçar
               </button>
             </div>
-          </form>
+          </article>
+
+          <!-- Card 2: Polimento Técnico -->
+          <article class="service-card" data-categories="carro">
+            <div class="card-media">
+              <img
+                src="./assets/card-polimento.webp"
+                alt="Carro azul-cobalto recém-polido com reflexo nítido em estúdio escuro"
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="card-content">
+              <h3>POLIMENTO<br>TÉCNICO</h3>
+              <button type="button" class="card-action" data-select-service="Polimento técnico" data-select-vehicle="Carro">
+                Quero orçar
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Detalhamento de Motos -->
+          <article class="service-card" data-categories="moto">
+            <div class="card-media">
+              <img
+                src="./assets/card-moto.webp"
+                alt="Moto esportiva preta e azul-cobalto em estúdio de detalhamento"
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="card-content">
+              <h3>DETALHAMENTO<br>DE MOTOS</h3>
+              <button type="button" class="card-action" data-select-service="Detalhamento e vitrificação de moto" data-select-vehicle="Moto">
+                Quero orçar
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4: Lavagem Detalhada & Rodas -->
+          <article class="service-card" data-categories="carro moto">
+            <div class="card-media">
+              <img
+                src="./assets/card-rodas.webp"
+                alt="Roda esportiva grafite e pinça de freio detalhadas sob iluminação azul suave"
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="card-content">
+              <h3>LAVAGEM DETALHADA<br>&amp; RODAS</h3>
+              <button type="button" class="card-action" data-select-service="Lavagem detalhada" data-select-vehicle="Carro">
+                Quero orçar
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 5: Higienização Interna -->
+          <article class="service-card" data-categories="carro">
+            <div class="card-media">
+              <img
+                src="./assets/higienizacao.webp"
+                alt="Interior de carro higienizado com bancos de couro escuros impecáveis"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="card-content">
+              <h3>HIGIENIZAÇÃO<br>INTERNA</h3>
+              <button type="button" class="card-action" data-select-service="Higienização interna" data-select-vehicle="Carro">
+                Quero orçar
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 6: Cobalt Blue Highlight CTA Card -->
+          <article class="service-card service-card-cta" data-categories="carro moto">
+            <div class="card-content">
+              <h3>PEÇA UM ORÇAMENTO<br>SEM COMPROMISSO</h3>
+              <p class="cta-card-desc">
+                Conte se é carro ou moto e o resultado que você busca. Respondemos direto no WhatsApp.
+              </p>
+              <a
+                class="card-action card-action-light"
+                href="https://wa.me/5516992306983?text=Ol%C3%A1!%20Quero%20pedir%20um%20or%C3%A7amento%20sem%20compromisso%20na%20Brilhus%20Garage."
+                target="_blank"
+                rel="noopener noreferrer"
+              >Chamar no WhatsApp</a>
+            </div>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <aside class="config-summary" aria-label="Resumo do pedido">
-          <div class="summary-head">
-            <span class="summary-code">FRANCA · SP</span>
-            <span class="summary-phone">(16) 99230-6983</span>
+    <!-- 4-Card Trust / Differentials Section -->
+    <section id="diferenciais" class="diff-section" aria-labelledby="diff-heading">
+      <div class="container">
+        <h2 id="diff-heading" class="section-title diff-title">
+          FAZEMOS O CUIDADO QUE<br>DÁ PRA VER DE PERTO
+        </h2>
+
+        <div class="diff-layout">
+          <div class="diff-intro">
+            <p>
+              Mais do que lavar ou polir: cuidamos de cada detalhe para você voltar a olhar pro seu carro ou moto com orgulho toda vez que estacionar.
+            </p>
           </div>
 
-          <dl class="summary-list">
-            <div>
-              <dt>Veículo</dt>
-              <dd id="summary-vehicle">Carro</dd>
-            </div>
-            <div>
-              <dt>Serviço</dt>
-              <dd id="summary-service">Vitrificação</dd>
-            </div>
-            <div>
-              <dt>Modelo</dt>
-              <dd id="summary-model">Não informado</dd>
-            </div>
-          </dl>
+          <div class="diff-cards">
+            <article class="diff-card">
+              <h3>BRILHO ESPELHADO REAL</h3>
+              <p>
+                Preparação técnica da pintura antes da vitrificação para devolver nitidez de reflexo e profundidade à cor sem disfarces.
+              </p>
+            </article>
 
-          <div class="summary-message">
-            <p class="summary-label">Mensagem que será enviada</p>
-            <p id="quote-preview" class="summary-text" aria-live="polite"></p>
+            <article class="diff-card">
+              <h3>CARROS E MOTOS</h3>
+              <p>
+                Cuidado específico tanto para carroceria, rodas e interior de carros quanto para carenagem, tanque e peças expostas de motos.
+              </p>
+            </article>
+
+            <article class="diff-card">
+              <h3>PROTEÇÃO PRO DIA A DIA</h3>
+              <p>
+                Camada hidrofóbica que reduz sujeira grudada, facilita as lavagens e protege contra sol forte, chuva e contaminações.
+              </p>
+            </article>
+
+            <article class="diff-card">
+              <h3>ORÇAMENTO TRANSPARENTE</h3>
+              <p>
+                Você manda o modelo do veículo pelo WhatsApp e recebe a recomendação certa para o seu objetivo, sem surpresas.
+              </p>
+            </article>
           </div>
-        </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Dramatic CTA + Compact Quick Quote + 3-Vehicle Lineup -->
+    <section id="orcamento" class="closing-section" aria-labelledby="closing-heading">
+      <div class="closing-glow" aria-hidden="true"></div>
+
+      <div class="container closing-top">
+        <h2 id="closing-heading" class="closing-title">
+          DESTAQUE SEU VEÍCULO<br>COM A BRILHUS GARAGE
+        </h2>
+        <p class="closing-lead">
+          Quer seu carro ou moto chamando atenção por onde passa? Selecione abaixo e chame direto no WhatsApp.
+        </p>
+
+        <form id="quote-form" class="quote-bar" novalidate>
+          <div class="quote-row">
+            <div class="quote-group" role="group" aria-label="Tipo de veículo">
+              <button type="button" class="q-chip is-selected" data-q-vehicle="Carro" aria-pressed="true">Carro</button>
+              <button type="button" class="q-chip" data-q-vehicle="Moto" aria-pressed="false">Moto</button>
+            </div>
+
+            <div class="quote-group quote-services" role="group" aria-label="Serviço desejado">
+              <button type="button" class="q-chip is-selected" data-q-service="Vitrificação cerâmica" aria-pressed="true">Vitrificação</button>
+              <button type="button" class="q-chip" data-q-service="Polimento técnico" aria-pressed="false">Polimento</button>
+              <button type="button" class="q-chip" data-q-service="Lavagem detalhada" aria-pressed="false">Lavagem</button>
+              <button type="button" class="q-chip" data-q-service="Higienização interna" aria-pressed="false">Higienização</button>
+            </div>
+          </div>
+
+          <div class="quote-submit-row">
+            <label class="sr-only" for="quote-model">Modelo e ano do veículo (opcional)</label>
+            <input
+              id="quote-model"
+              type="text"
+              placeholder="Modelo e ano (opcional — ex.: Corolla, Civic, MT-07)"
+              autocomplete="off"
+              maxlength="60"
+            >
+            <button type="submit" class="btn-cobalt-pill quote-btn">Quero meu orçamento</button>
+          </div>
+
+          <p id="quote-preview" class="quote-preview" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="lineup-stage">
+        <figure class="lineup-wrap">
+          <img
+            src="./assets/footer-lineup.webp"
+            alt="Três veículos de frente em estúdio escuro com iluminação azul-cobalto: cupê escuro, sedã azul vitrificado ao centro e moto esportiva à direita"
+            width="1376"
+            height="768"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
       </div>
     </section>
   </main>
 
+  <!-- Minimalist Dark Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <p class="footer-brand" translate="no">BRILHUS GARAGE</p>
-          <p class="footer-sub">Estética automotiva para carros e motos · Franca, SP</p>
-        </div>
-        <div class="footer-links">
-          <a href="https://wa.me/5516992306983" target="_blank" rel="noopener noreferrer">(16) 99230-6983</a>
-          <a href="https://www.instagram.com/brilhusgarage/" target="_blank" rel="noopener noreferrer" translate="no">@brilhusgarage</a>
-        </div>
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a class="brand" href="#topo" translate="no">BRILHUS GARAGE</a>
+        <p class="footer-note">
+          Prévia gratuita preparada para avaliação de <span translate="no">@brilhusgarage</span>. As fotos acima são ilustrativas e serão substituídas pelas fotos reais dos carros e motos atendidos na garagem.
+        </p>
       </div>
-      <p class="footer-colophon">
-        Prévia gratuita preparada para avaliação de <span translate="no">@brilhusgarage</span>. As fotos exibidas são ilustrativas e, na versão final, são substituídas pelas fotos reais dos carros e motos atendidos na garagem, endereço e horários.
-      </p>
+
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="#topo">Início</a>
+        <a href="#vitrificacao">Vitrificação</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#orcamento">Orçamento</a>
+      </nav>
+
+      <div class="footer-contacts">
+        <p class="footer-label">Contato:</p>
+        <a href="https://wa.me/5516992306983" target="_blank" rel="noopener noreferrer">(16) 99230-6983</a>
+        <a href="https://www.instagram.com/brilhusgarage/" target="_blank" rel="noopener noreferrer" translate="no">@brilhusgarage</a>
+        <p class="footer-city">Franca, SP</p>
+      </div>
     </div>
   </footer>
 
