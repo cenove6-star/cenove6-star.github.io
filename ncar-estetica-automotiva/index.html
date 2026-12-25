@@ -3,642 +3,939 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#060709">
+  <meta name="theme-color" content="#090A0C">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="NCAR Estética Automotiva — Lavagem detalhada e higienização a domicílio em Tremembé e Taubaté. Monte seu agendamento e envie direto no Instagram ou WhatsApp.">
-  <title>NCAR Estética Automotiva — Atendimento a Domicílio em Tremembé e Taubaté</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090A0C'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23E8EDF3' font-family='sans-serif' font-weight='800' font-size='26'%3ENC%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="NCAR Estética Automotiva em Tremembé e Taubaté. Atendimento a domicílio, serviço leva e traz e espaço próprio (nova loja em breve). Agende direto pelo WhatsApp ou Instagram.">
+  <title>NCAR Estética Automotiva — Domicílio, Leva e Traz e Estúdio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="site-header" id="topo">
-    <div class="container header-inner">
-      <a class="brand" href="#topo" aria-label="NCAR Estética Automotiva — início" translate="no">
-        <svg class="brand-logo" viewBox="0 0 210 64" width="142" height="43" aria-hidden="true">
-          <defs>
-            <linearGradient id="ncarChrome" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="45%" stop-color="#D7DCE4"/>
-              <stop offset="72%" stop-color="#8A94A3"/>
-              <stop offset="100%" stop-color="#F1F4F8"/>
-            </linearGradient>
-            <linearGradient id="ncarRoof" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#7B8594" stop-opacity="0.35"/>
-              <stop offset="48%" stop-color="#FFFFFF"/>
-              <stop offset="100%" stop-color="#E69B2E"/>
-            </linearGradient>
-          </defs>
-          <path d="M18 22 C54 6, 114 3, 152 14 C166 18, 179 19, 192 16 C178 22, 163 23, 146 18 C113 9, 64 11, 18 22 Z" fill="url(#ncarRoof)"/>
-          <path d="M58 19 C92 12, 134 14, 164 23 C140 19, 100 18, 58 19 Z" fill="#D5DBE5" opacity="0.65"/>
-          <text x="105" y="45" text-anchor="middle" fill="url(#ncarChrome)" font-family="Syne, sans-serif" font-weight="800" font-size="31" letter-spacing="5">NCAR</text>
-          <line x1="16" y1="56" x2="43" y2="56" stroke="#8C96A6" stroke-width="1"/>
-          <text x="105" y="59" text-anchor="middle" fill="#A9B2C0" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="7.5" letter-spacing="2.8">ESTÉTICA AUTOMOTIVA</text>
-          <line x1="167" y1="56" x2="194" y2="56" stroke="#8C96A6" stroke-width="1"/>
-        </svg>
+  <!-- HEADER FLUTUANTE EM PÍLULA -->
+  <header class="floating-header" id="topo">
+    <div class="nav-pill">
+      <a class="brand-mark" href="#topo" aria-label="NCAR Estética Automotiva — início" translate="no">
+        <img class="brand-avatar" src="assets/logo-avatar.jpg" alt="" width="28" height="28">
+        <span class="brand-word">NCAR</span>
       </a>
 
-      <nav class="main-nav" aria-label="Navegação principal">
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#atendimento">Atendimento</a>
+        <a href="#niveis">Níveis</a>
         <a href="#servicos">Serviços</a>
-        <a href="#acabamento">Acabamento</a>
         <a href="#trabalhos">Trabalhos</a>
-        <a href="#como-funciona">Como funciona</a>
+        <a href="#produtos">Método</a>
       </nav>
 
-      <div class="header-actions">
-        <a class="btn btn-primary btn-sm" href="#agendar">Agendar horário</a>
-        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+      <div class="nav-actions">
+        <a class="btn-cta btn-cta-sm" href="#agendar">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Agendar</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
 
-    <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav aria-label="Menu mobile">
-        <a href="#servicos">Serviços</a>
-        <a href="#acabamento">Acabamento</a>
-        <a href="#trabalhos">Trabalhos</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#duvidas">Dúvidas</a>
-        <a class="btn btn-primary" href="#agendar">Montar agendamento</a>
+        <a href="#atendimento">Formatos de atendimento</a>
+        <a href="#niveis">Níveis de cuidado</a>
+        <a href="#servicos">Menu de serviços</a>
+        <a href="#trabalhos">Trabalhos reais</a>
+        <a href="#produtos">Produtos e padrão</a>
+        <a class="btn-cta" href="#agendar">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Agendar horário</span>
+        </a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo">
-    <!-- 1. HERO FULL-BLEED -->
-    <section class="hero" aria-label="Apresentação NCAR Estética Automotiva">
-      <div class="hero-media">
-        <img
-          src="assets/hero-bmw.webp"
-          alt="BMW prata após acabamento externo da NCAR Estética Automotiva ao entardecer em Tremembé"
-          width="1440"
-          height="880"
-          fetchpriority="high"
-          decoding="async"
-        >
-        <div class="hero-scrim" aria-hidden="true"></div>
-      </div>
+    <!-- 1. HERO INTERATIVO 4 ESTÁGIOS COM SCANNER -->
+    <section class="hero-stage-track" id="hero-track" aria-label="Transformação estética NCAR em 4 estágios">
+      <div class="hero-sticky">
+        <div class="hero-viewport" id="hero-viewport">
+          <!-- Camadas perfeitamente alinhadas (pixel-lock) -->
+          <img class="hero-layer" id="hero-img-dirty" src="assets/hero-1-dirty.webp" alt="Carro antes da lavagem detalhada no estúdio NCAR" width="1360" height="765" fetchpriority="high" decoding="async">
+          <img class="hero-layer hero-layer-wipe" id="hero-img-foam" src="assets/hero-2-foam.webp" alt="Aplicação de espuma ativa snow foam" width="1360" height="765" decoding="async">
+          <img class="hero-layer hero-layer-wipe" id="hero-img-rinse" src="assets/hero-3-rinse.webp" alt="Enxágue seguro de alta precisão" width="1360" height="765" decoding="async">
+          <img class="hero-layer hero-layer-wipe" id="hero-img-clean" src="assets/hero-4-clean.webp" alt="Acabamento espelhado final padrão NCAR" width="1360" height="765" decoding="async">
 
-      <div class="container hero-content">
-        <div class="hero-copy">
-          <p class="hero-location">Tremembé e Taubaté &nbsp;&middot;&nbsp; Atendimento a domicílio</p>
-          <h1>Estética automotiva na porta da sua casa.</h1>
-          <p class="hero-lead">
-            Lavagem detalhada e higienização com produtos selecionados e acabamento de estúdio, sem você precisar tirar o carro da garagem.
+          <div class="hero-vignette" aria-hidden="true"></div>
+
+          <!-- Linha scanner vertical -->
+          <div class="hero-scanner" id="hero-scanner" aria-hidden="true">
+            <span class="scanner-beam"></span>
+            <span class="scanner-pill" id="scanner-pill">
+              <span class="pill-dot"></span>
+              <span id="scanner-pill-text">02 ESPUMA</span>
+            </span>
+          </div>
+
+          <!-- Conteúdo inferior sobreposto -->
+          <div class="hero-overlay">
+            <div class="container hero-overlay-inner">
+              <div class="hero-headline-row">
+                <h1 class="hero-display" id="hero-headline">VOLTE A SE APAIXONAR PELO SEU CARRO.</h1>
+                <div class="hero-quick-meta">
+                  <span>Tremembé &amp; Taubaté</span>
+                  <span>Domicílio · Leva e Traz · Espaço NCAR</span>
+                </div>
+              </div>
+
+              <div class="hero-controls-bar" role="tablist" aria-label="Estágios da lavagem NCAR">
+                <span class="hero-hint mono">ROLE OU TOQUE PARA LAVAR</span>
+                <div class="hero-steps">
+                  <button class="hero-step is-active" type="button" data-hero-step="0">01. SUJO</button>
+                  <button class="hero-step" type="button" data-hero-step="1">02. ESPUMA</button>
+                  <button class="hero-step" type="button" data-hero-step="2">03. ENXÁGUE</button>
+                  <button class="hero-step" type="button" data-hero-step="3">04. BRILHO NCAR</button>
+                </div>
+              </div>
+
+              <div class="hero-progress-rail" aria-hidden="true">
+                <span class="hero-progress-fill" id="hero-progress-fill"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MANIFESTO EM FUNDO CLARO + MARQUEE ESCURO -->
+    <section class="manifesto-section light-surface" aria-label="Manifesto NCAR">
+      <div class="container manifesto-grid">
+        <h2 class="manifesto-title">
+          SUJEIRA É<br>
+          TEMPORÁRIA.<br>
+          <span class="chrome-ink">BRILHO É PADRÃO.</span>
+        </h2>
+        <div class="manifesto-copy">
+          <p>
+            Cada carro é tratado como se estivesse pronto pra vitrine: pré-lavagem segura, atenção painel por painel e finalização sem marcas. Sem escova dura, sem pressa e sem atalho.
           </p>
-          <div class="hero-cta-row">
-            <a class="btn btn-primary btn-lg" href="#agendar">Montar agendamento</a>
-            <a class="btn btn-ghost btn-lg" href="#trabalhos">Ver trabalhos reais</a>
+          <div class="manifesto-meta mono">
+            <span>@NCAR.ESTETICAAUTO</span>
+            <span>VALE DO PARAÍBA · SP</span>
           </div>
-        </div>
-
-        <aside class="hero-dock" aria-label="Resumo rápido do atendimento">
-          <div class="dock-item">
-            <span class="dock-label">Modalidade</span>
-            <strong class="dock-value">Vamos até você</strong>
-          </div>
-          <div class="dock-divider" aria-hidden="true"></div>
-          <div class="dock-item">
-            <span class="dock-label">Região</span>
-            <strong class="dock-value">Tremembé e Taubaté</strong>
-          </div>
-          <div class="dock-divider" aria-hidden="true"></div>
-          <div class="dock-item">
-            <span class="dock-label">Contato direto</span>
-            <strong class="dock-value" translate="no">@ncar.esteticaauto</strong>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 2. FAIXA DE PROVA REAL / DIFERENCIAIS -->
-    <section class="pillars section-tight" aria-label="Diferenciais da NCAR">
-      <div class="container">
-        <div class="pillars-grid">
-          <article class="pillar">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 10.5 12 3l9 7.5"/>
-                <path d="M5 9.5V20h14V9.5"/>
-                <path d="M9.5 20v-5.5h5V20"/>
-              </svg>
-            </div>
-            <div>
-              <h2>Atendimento a domicílio</h2>
-              <p>Levamos o cuidado até a sua casa, condomínio ou trabalho em Tremembé, Taubaté e região.</p>
-            </div>
-          </article>
-
-          <article class="pillar">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M3.6 9h16.8M3.6 15h16.8"/>
-                <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
-              </svg>
-            </div>
-            <div>
-              <h2>Padrão sem fronteiras</h2>
-              <p>Experiência prática em veículos atendidos no Vale do Paraíba e em Danbury, Connecticut (EUA).</p>
-            </div>
-          </article>
-
-          <article class="pillar">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="3"/>
-                <path d="M8 2v4M16 2v4M3 10h18"/>
-                <path d="m9 15 2 2 4-4"/>
-              </svg>
-            </div>
-            <div>
-              <h2>Pedido pronto em 30 segundos</h2>
-              <p>Escolha o serviço, o porte do carro e o horário ideal; o site monta a mensagem pronta pro Instagram.</p>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. INSPEÇÃO INTERATIVA ANTES / DEPOIS -->
-    <section class="section compare-section" id="acabamento">
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>SNOW FOAM</span>
+        <span class="m-dot">•</span>
+        <span class="m-outline">LAVAGEM DETALHADA</span>
+        <span class="m-dot">•</span>
+        <span>ATENDIMENTO A DOMICÍLIO</span>
+        <span class="m-dot">•</span>
+        <span class="m-outline">LEVA E TRAZ</span>
+        <span class="m-dot">•</span>
+        <span>HIGIENIZAÇÃO INTERNA</span>
+        <span class="m-dot">•</span>
+        <span class="m-outline">PROTEÇÃO DE VERNIZ</span>
+        <span class="m-dot">•</span>
+        <span>SNOW FOAM</span>
+        <span class="m-dot">•</span>
+        <span class="m-outline">LAVAGEM DETALHADA</span>
+        <span class="m-dot">•</span>
+        <span>ATENDIMENTO A DOMICÍLIO</span>
+        <span class="m-dot">•</span>
+        <span class="m-outline">LEVA E TRAZ</span>
+        <span class="m-dot">•</span>
+        <span>HIGIENIZAÇÃO INTERNA</span>
+        <span class="m-dot">•</span>
+        <span class="m-outline">PROTEÇÃO DE VERNIZ</span>
+        <span class="m-dot">•</span>
+      </div>
+    </div>
+
+    <!-- 3. FORMATOS DE ATENDIMENTO (BRIEFING PRINCIPAL DO CLIENTE) -->
+    <section class="modes-section dark-surface" id="atendimento" aria-labelledby="titulo-atendimento">
+      <div class="metallic-wave" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-head split-head">
+        <div class="section-header-split">
           <div>
-            <h2>O brilho muda quando cada detalhe recebe atenção.</h2>
-            <p class="section-sub">Arraste a barra central ou use as setas do teclado para comparar a leitura de reflexo na pintura escura.</p>
+            <p class="kicker mono">FORMATOS DE ATENDIMENTO</p>
+            <h2 class="display-lg" id="titulo-atendimento">TRÊS FORMATOS.<br>UM SÓ PADRÃO.</h2>
           </div>
-          <p class="compare-note">Simulação visual sobre trabalho real da NCAR para ilustrar a diferença de acabamento.</p>
+          <p class="section-intro">
+            Você escolhe o jeito mais prático pra sua rotina em Tremembé e Taubaté. Seja na sua casa, no leva e traz ou no nosso espaço, o cuidado com cada detalhe é o mesmo.
+          </p>
         </div>
 
-        <div class="compare-stage" data-compare>
-          <img
-            class="compare-img compare-img-after"
-            src="assets/compare-after.webp"
-            alt="Pintura preta espelhada após acabamento detalhado da NCAR"
-            width="1200"
-            height="760"
-            loading="lazy"
-            decoding="async"
-          >
-          <div class="compare-before-wrap" data-compare-clip>
-            <img
-              class="compare-img compare-img-before"
-              src="assets/compare-before.webp"
-              alt="Simulação de pintura sem brilho e com aspecto opaco antes do cuidado"
-              width="1200"
-              height="760"
-              loading="lazy"
-              decoding="async"
-            >
+        <div class="bays-grid">
+          <div class="bays-left">
+            <article class="glass-card glass-card-wide has-photo">
+              <div class="card-bg-photo" aria-hidden="true">
+                <img src="assets/work-bmw.webp" alt="" width="1000" height="920" loading="lazy" decoding="async">
+              </div>
+              <div class="card-inner">
+                <span class="card-code mono">MODO 01 · DELIVERY</span>
+                <h3>ATENDIMENTO A DOMICÍLIO</h3>
+                <p>Levamos nossa estrutura e produtos selecionados direto até sua casa, condomínio ou trabalho. Você segue sua rotina enquanto renovamos o carro na garagem.</p>
+                <div class="tag-row">
+                  <span>CASA</span>
+                  <span>CONDOMÍNIO</span>
+                  <span>TRABALHO</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card has-photo">
+              <div class="card-bg-photo" aria-hidden="true">
+                <img src="assets/work-nivus.webp" alt="" width="1080" height="680" loading="lazy" decoding="async">
+              </div>
+              <div class="card-inner">
+                <span class="card-code mono">MODO 02 · PRATICIDADE TOTAL</span>
+                <h3>SERVIÇO LEVA E TRAZ</h3>
+                <p>Está na correria? Buscamos seu veículo no endereço combinado, executamos todo o processo com calma e devolvemos limpo e brilhando na sua porta.</p>
+                <div class="tag-row">
+                  <span>BUSCA</span>
+                  <span>ENTREGA SEGURA</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card has-photo">
+              <div class="card-bg-photo" aria-hidden="true">
+                <img src="assets/work-golf.webp" alt="" width="1000" height="860" loading="lazy" decoding="async">
+              </div>
+              <div class="card-inner">
+                <span class="card-code mono">MODO 03 · AGENDADO</span>
+                <h3>ESPAÇO NCAR</h3>
+                <p>Atendimento reservado no nosso espaço atual, com foco total, iluminação dedicada e tempo certo para acabamento fino painel por painel.</p>
+                <div class="tag-row">
+                  <span>HORA MARCADA</span>
+                  <span>TREMEMBÉ</span>
+                </div>
+              </div>
+            </article>
           </div>
 
-          <span class="compare-tag compare-tag-left">Aspecto opaco</span>
-          <span class="compare-tag compare-tag-right">Padrão NCAR</span>
-
-          <div class="compare-handle" data-compare-handle role="slider" tabindex="0" aria-label="Comparar antes e depois do acabamento" aria-valuemin="8" aria-valuemax="92" aria-valuenow="52">
-            <span class="compare-line" aria-hidden="true"></span>
-            <span class="compare-knob" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>
-              </svg>
-            </span>
-          </div>
+          <article class="glass-card glass-card-tall has-photo is-blurred-teaser">
+            <div class="card-bg-photo" aria-hidden="true">
+              <img src="assets/hero-4-clean.webp" alt="" width="1360" height="765" loading="lazy" decoding="async">
+            </div>
+            <div class="card-inner card-inner-tall">
+              <span class="card-code mono">EM BREVE · PRÓXIMO PASSO</span>
+              <div class="tall-watermark" aria-hidden="true">ESTÚDIO</div>
+              <div class="tall-bottom">
+                <h3>NOVA LOJA FÍSICA NCAR</h3>
+                <p>Estamos preparando nosso novo espaço físico completo para receber você com ainda mais estrutura, conforto e padrão de estúdio em Tremembé e Taubaté.</p>
+                <div class="tag-row">
+                  <span>INAUGURAÇÃO EM BREVE</span>
+                  <span>ESTRUTURA DEDICADA</span>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. SERVIÇOS INTERATIVOS -->
-    <section class="section services-section" id="servicos">
+    <!-- 4. NÍVEIS DE CUIDADO EM FUNDO CLARO -->
+    <section class="packages-section light-surface" id="niveis" aria-labelledby="titulo-niveis">
       <div class="container">
-        <div class="section-head">
-          <h2>Serviços pensados para a rotina do seu carro.</h2>
-          <p class="section-sub">Toque em cada frente para ver o que entra no cuidado e enviar direto para o seu agendamento.</p>
+        <div class="section-header-split light-head">
+          <div>
+            <p class="kicker mono kicker-dark">PACOTES &amp; NÍVEIS</p>
+            <h2 class="display-lg" id="titulo-niveis">ESCOLHA O SEU ACABAMENTO.</h2>
+          </div>
+          <p class="section-intro intro-dark">
+            Todo atendimento começa com pré-lavagem segura. O valor é passado na hora pelo WhatsApp conforme o porte e o estado do carro.
+          </p>
         </div>
 
-        <div class="service-tabs" role="tablist" aria-label="Categorias de serviços da NCAR">
-          <button class="service-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-lavagem" id="tab-lavagem" data-service-tab="lavagem">
-            Lavagem Detalhada
-          </button>
-          <button class="service-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-higienizacao" id="tab-higienizacao" data-service-tab="higienizacao">
-            Higienização Interna
-          </button>
-          <button class="service-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-protecao" id="tab-protecao" data-service-tab="protecao">
-            Proteção e Brilho
-          </button>
-          <button class="service-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-combo" id="tab-combo" data-service-tab="combo">
-            Combo Domicílio
-          </button>
-        </div>
-
-        <div class="service-panels">
-          <article class="service-panel is-active" id="panel-lavagem" role="tabpanel" aria-labelledby="tab-lavagem">
-            <div class="service-visual">
-              <img src="assets/work-nivus.webp" alt="VW Nivus branco finalizado após lavagem detalhada da NCAR" width="1080" height="680" loading="lazy" decoding="async">
+        <div class="pricing-grid">
+          <!-- Card 1 -->
+          <article class="tier-card">
+            <div class="tier-top">
+              <span class="mono tier-code">01 — ESSENCIAL</span>
             </div>
-            <div class="service-body">
-              <div class="service-meta">
-                <span>Exterior + Acabamento fino</span>
-                <span class="mono">Duração média: 1h30 a 2h30</span>
+            <div class="tier-value">
+              <strong>LAVAGEM</strong>
+              <span>1h30 a 2h30 · por atendimento</span>
+            </div>
+            <p class="tier-desc">Cuidado externo detalhado para carros que precisam recuperar o brilho com segurança no verniz.</p>
+            <hr class="tier-rule">
+            <ul class="tier-list">
+              <li>Pré-lavagem com espuma ativa (snow foam)</li>
+              <li>Limpeza segura de rodas, pneus e emblemas</li>
+              <li>Cantos de porta, grades e secagem em microfibra</li>
+              <li>Finalização de vidros e condicionamento externo</li>
+            </ul>
+            <button class="btn-tier btn-tier-dark" type="button" data-choose-package="Essencial — Lavagem Detalhada">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Pedir orçamento Essencial</span>
+            </button>
+          </article>
+
+          <!-- Card 2 (Destaque escuro) -->
+          <article class="tier-card tier-card-featured">
+            <div class="tier-top">
+              <span class="mono tier-code">02 — COMPLETO</span>
+              <span class="featured-badge mono">MAIS ESCOLHIDO</span>
+            </div>
+            <div class="tier-value">
+              <strong>COMBO NCAR</strong>
+              <span>3h30 a 5h · interno + externo</span>
+            </div>
+            <p class="tier-desc">Nosso pacote mais pedido. Carro renovado por dentro e por fora no mesmo atendimento.</p>
+            <hr class="tier-rule">
+            <ul class="tier-list">
+              <li>Tudo do nível Essencial (Lavagem Detalhada)</li>
+              <li>Higienização detalhada de bancos, painel e portas</li>
+              <li>Aspiração minuciosa de carpetes e porta-malas</li>
+              <li>Proteção de brilho externa e toque seco interno</li>
+            </ul>
+            <button class="btn-tier btn-tier-chrome" type="button" data-choose-package="Combo NCAR — Interno + Externo">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Escolher Combo NCAR</span>
+            </button>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="tier-card">
+            <div class="tier-top">
+              <span class="mono tier-code">03 — PROTEÇÃO</span>
+            </div>
+            <div class="tier-value">
+              <strong>REALCE</strong>
+              <span>Sob avaliação · foco em verniz</span>
+            </div>
+            <p class="tier-desc">Para quem quer elevar a profundidade do reflexo e manter o carro protegido contra sol e chuva.</p>
+            <hr class="tier-rule">
+            <ul class="tier-list">
+              <li>Tudo do Combo Completo NCAR</li>
+              <li>Descontaminação técnica da pintura</li>
+              <li>Aplicação de selante protetor de alto brilho</li>
+              <li>Revitalização de plásticos externos e faróis</li>
+            </ul>
+            <button class="btn-tier btn-tier-dark" type="button" data-choose-package="Realce & Proteção — Sob avaliação">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Solicitar avaliação</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MENU DE SERVIÇOS EM CARDS EMPILHÁVEIS (STICKY STACK) -->
+    <section class="services-stack-section" id="servicos" aria-labelledby="titulo-servicos">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <p class="kicker mono">MENU DE SERVIÇOS</p>
+            <h2 class="display-lg" id="titulo-servicos">TUDO O QUE FAZEMOS.</h2>
+          </div>
+          <p class="section-intro">
+            Agende um serviço avulso ou monte um pacote completo. Os tempos abaixo são referência para carros de porte médio.
+          </p>
+        </div>
+
+        <div class="stack-cards">
+          <article class="service-stack-card" style="--stack-index: 0;">
+            <div class="stack-card-content">
+              <div class="stack-card-top mono">
+                <span>01 / 06</span>
+                <span class="time-pill">~2 H</span>
               </div>
-              <h3>Lavagem Detalhada</h3>
-              <p>Muito além de uma lavagem comum: pré-lavagem cuidadosa para reduzir riscos no verniz, atenção a emblemas, cantos de porta, caixas de roda e secagem com microfibra limpa.</p>
-              <ul class="check-list">
-                <li>Pré-lavagem técnica e limpeza segura de pintura e vidros</li>
-                <li>Detalhamento de rodas, pneus, grades e emblemas</li>
-                <li>Limpeza de batentes de portas e acabamento externo</li>
-                <li>Toque final com proteção de brilho e condicionamento de plásticos</li>
+              <h3>LAVAGEM DETALHADA</h3>
+              <p>Espuma ativa, método seguro de dois baldes e secagem em microfibra limpa. A base de qualquer cuidado de alto nível.</p>
+              <ul class="stack-bullets">
+                <li>Pré-lavagem com snow foam pH neutro</li>
+                <li>Detalhamento de emblemas, frisos e batentes</li>
+                <li>Secagem segura sem marcas de pano</li>
               </ul>
-              <div class="service-actions">
-                <button class="btn btn-primary" type="button" data-pick-service="Lavagem Detalhada">Selecionar no agendamento</button>
-                <a class="btn btn-secondary" href="#agendar">Ver todas as opções</a>
-              </div>
+              <button class="btn-cta btn-cta-md" type="button" data-select-service="Lavagem Detalhada">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Agendar este serviço</span>
+              </button>
+            </div>
+            <div class="stack-card-media">
+              <img src="assets/detail-foam.webp" alt="Detalhe de lavagem com espuma ativa snow foam" width="900" height="675" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="service-panel" id="panel-higienizacao" role="tabpanel" aria-labelledby="tab-higienizacao" hidden>
-            <div class="service-visual">
-              <img src="assets/work-golf.webp" alt="VW Golf preto cuidado pela NCAR com acabamento interno e externo" width="1000" height="860" loading="lazy" decoding="async">
-            </div>
-            <div class="service-body">
-              <div class="service-meta">
-                <span>Cabine renovada</span>
-                <span class="mono">Duração média: 2h30 a 4h</span>
+          <article class="service-stack-card" style="--stack-index: 1;">
+            <div class="stack-card-content">
+              <div class="stack-card-top mono">
+                <span>02 / 06</span>
+                <span class="time-pill">~3 H</span>
               </div>
-              <h3>Higienização Interna</h3>
-              <p>Limpeza profunda de cabine para devolver sensação de carro novo, removendo sujeira acumulada do uso diário, manchas superficiais e odores em bancos, carpetes e painéis.</p>
-              <ul class="check-list">
-                <li>Aspiração minuciosa de bancos, trilhos, carpetes e porta-malas</li>
-                <li>Limpeza detalhada de painel, console, difusores e forros de porta</li>
-                <li>Cuidado específico para tecido ou couro conforme o seu veículo</li>
-                <li>Acabamento fosco original sem deixar superfícies engorduradas</li>
+              <h3>HIGIENIZAÇÃO INTERNA</h3>
+              <p>Limpeza profunda banco por banco, painel, difusores, forros e carpetes para devolver sensação real de carro novo.</p>
+              <ul class="stack-bullets">
+                <li>Aspiração completa de bancos, trilhos e porta-malas</li>
+                <li>Limpeza de tecido ou couro com produto específico</li>
+                <li>Acabamento fosco original sem aspecto engordurado</li>
               </ul>
-              <div class="service-actions">
-                <button class="btn btn-primary" type="button" data-pick-service="Higienização Interna">Selecionar no agendamento</button>
-                <a class="btn btn-secondary" href="#agendar">Ver todas as opções</a>
-              </div>
+              <button class="btn-cta btn-cta-md" type="button" data-select-service="Higienização Interna">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Agendar este serviço</span>
+              </button>
+            </div>
+            <div class="stack-card-media">
+              <img src="assets/detail-interior.webp" alt="Interior automotivo higienizado com bancos de couro foscos" width="900" height="675" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="service-panel" id="panel-protecao" role="tabpanel" aria-labelledby="tab-protecao" hidden>
-            <div class="service-visual">
-              <img src="assets/work-bmw.webp" alt="BMW prata com reflexo limpo na lataria após cuidado da NCAR" width="1000" height="920" loading="lazy" decoding="async">
-            </div>
-            <div class="service-body">
-              <div class="service-meta">
-                <span>Realce de verniz</span>
-                <span class="mono">Sob avaliação do veículo</span>
+          <article class="service-stack-card" style="--stack-index: 2;">
+            <div class="stack-card-content">
+              <div class="stack-card-top mono">
+                <span>03 / 06</span>
+                <span class="time-pill">SOB AVALIAÇÃO</span>
               </div>
-              <h3>Proteção e Brilho de Pintura</h3>
-              <p>Ideal para quem quer devolver profundidade ao reflexo, facilitar as próximas lavagens e proteger a lataria contra sol, poeira e ação do tempo.</p>
-              <ul class="check-list">
-                <li>Descontaminação superficial e preparo da pintura</li>
+              <h3>PROTEÇÃO E REALCE DE PINTURA</h3>
+              <p>Preparo da superfície e proteção de brilho para dar profundidade ao reflexo e facilitar as próximas lavagens.</p>
+              <ul class="stack-bullets">
+                <li>Descontaminação superficial do verniz</li>
                 <li>Aplicação de selante ou cera de alta durabilidade</li>
-                <li>Proteção para plásticos externos e revitalização visual</li>
-                <li>Orientação prática para manter o brilho por mais tempo</li>
+                <li>Toque liso e efeito hidrorrepelente na chuva</li>
               </ul>
-              <div class="service-actions">
-                <button class="btn btn-primary" type="button" data-pick-service="Proteção e Brilho de Pintura">Selecionar no agendamento</button>
-                <a class="btn btn-secondary" href="#agendar">Ver todas as opções</a>
-              </div>
+              <button class="btn-cta btn-cta-md" type="button" data-select-service="Proteção e Realce de Pintura">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Agendar este serviço</span>
+              </button>
+            </div>
+            <div class="stack-card-media">
+              <img src="assets/detail-polish.webp" alt="Polimento e realce de brilho em pintura escura" width="900" height="675" loading="lazy" decoding="async">
             </div>
           </article>
 
-          <article class="service-panel" id="panel-combo" role="tabpanel" aria-labelledby="tab-combo" hidden>
-            <div class="service-visual">
-              <img src="assets/hero-bmw.webp" alt="Combo completo NCAR entregue na residência do cliente" width="1440" height="880" loading="lazy" decoding="async">
-            </div>
-            <div class="service-body">
-              <div class="service-meta">
-                <span>Mais escolhido no delivery</span>
-                <span class="mono">Duração média: 3h30 a 5h</span>
+          <article class="service-stack-card" style="--stack-index: 3;">
+            <div class="stack-card-content">
+              <div class="stack-card-top mono">
+                <span>04 / 06</span>
+                <span class="time-pill">~1H30</span>
               </div>
-              <h3>Combo Completo a Domicílio</h3>
-              <p>Unimos a Lavagem Detalhada externa com a Higienização Interna na mesma visita. Você continua sua rotina em casa ou no trabalho enquanto renovamos o carro por inteiro.</p>
-              <ul class="check-list">
-                <li>Lavagem detalhada completa + acabamento de rodas e caixas</li>
-                <li>Higienização detalhada de cabine, painel, portas e bancos</li>
-                <li>Proteção de brilho externa e finalização dos vidros</li>
-                <li>Tudo feito no endereço combinado em Tremembé ou Taubaté</li>
+              <h3>RODAS, PINÇAS E CAIXAS</h3>
+              <p>Descontaminação manual de faces, internos de roda e caixas de roda, seguida de acabamento acetinado nos pneus.</p>
+              <ul class="stack-bullets">
+                <li>Limpeza detalhada de raios e parafusos com pincel macio</li>
+                <li>Remoção de poeira de freio e sujeira pesada</li>
+                <li>Proteção e condicionamento sem respingar na lataria</li>
               </ul>
-              <div class="service-actions">
-                <button class="btn btn-primary" type="button" data-pick-service="Combo Completo a Domicílio">Selecionar no agendamento</button>
-                <a class="btn btn-secondary" href="#agendar">Ver todas as opções</a>
+              <button class="btn-cta btn-cta-md" type="button" data-select-service="Rodas, Pinças e Caixas">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Agendar este serviço</span>
+              </button>
+            </div>
+            <div class="stack-card-media">
+              <img src="assets/detail-wheel.webp" alt="Limpeza detalhada de roda esportiva com pincel e espuma" width="900" height="675" loading="lazy" decoding="async">
+            </div>
+          </article>
+
+          <article class="service-stack-card" style="--stack-index: 4;">
+            <div class="stack-card-content">
+              <div class="stack-card-top mono">
+                <span>05 / 06</span>
+                <span class="time-pill">~1 H</span>
               </div>
+              <h3>REVITALIZAÇÃO DE FARÓIS</h3>
+              <p>Tratamento para devolver transparência e nitidez a lentes amareladas ou opacas, melhorando estética e iluminação.</p>
+              <ul class="stack-bullets">
+                <li>Preparação cuidadosa das lentes</li>
+                <li>Refino para clareza e transparência uniforme</li>
+                <li>Proteção UV para preservar o resultado</li>
+              </ul>
+              <button class="btn-cta btn-cta-md" type="button" data-select-service="Revitalização de Faróis">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Agendar este serviço</span>
+              </button>
+            </div>
+            <div class="stack-card-media">
+              <img src="assets/detail-headlight.webp" alt="Farol LED cristalino após revitalização" width="900" height="675" loading="lazy" decoding="async">
+            </div>
+          </article>
+
+          <article class="service-stack-card" style="--stack-index: 5;">
+            <div class="stack-card-content">
+              <div class="stack-card-top mono">
+                <span>06 / 06</span>
+                <span class="time-pill">~1 H</span>
+              </div>
+              <h3>LIMPEZA TÉCNICA DE MOTOR</h3>
+              <p>Desengraxe controlado e seguro feito à mão, respeitando sensores e chicotes, com condicionamento seco de plásticos.</p>
+              <ul class="stack-bullets">
+                <li>Limpeza controlada de baixa pressão e agitação manual</li>
+                <li>Proteção cuidadosa dos componentes sensíveis</li>
+                <li>Acabamento acetinado em plásticos e mangueiras</li>
+              </ul>
+              <button class="btn-cta btn-cta-md" type="button" data-select-service="Limpeza Técnica de Motor">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Agendar este serviço</span>
+              </button>
+            </div>
+            <div class="stack-card-media">
+              <img src="assets/detail-engine.webp" alt="Cofre de motor limpo e condicionado com acabamento fosco" width="900" height="675" loading="lazy" decoding="async">
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. GALERIA DE TRABALHOS REAIS -->
-    <section class="section gallery-section" id="trabalhos">
+    <!-- 6. TRABALHOS REAIS DA NCAR (FUNDO CLARO - 4 COLUNAS) -->
+    <section class="works-section light-surface" id="trabalhos" aria-labelledby="titulo-trabalhos">
       <div class="container">
-        <div class="section-head split-head">
+        <div class="section-header-split light-head">
           <div>
-            <h2>Trabalhos reais assinados pela NCAR.</h2>
-            <p class="section-sub">Registros diretos do perfil <span translate="no">@ncar.esteticaauto</span> em Tremembé e Taubaté. Toque em qualquer foto para ampliar.</p>
+            <p class="kicker mono kicker-dark">PORTFÓLIO REAL</p>
+            <h2 class="display-lg" id="titulo-trabalhos">RESULTADOS QUE VOCÊ CONFIA.</h2>
           </div>
-          <a class="btn btn-secondary" href="https://www.instagram.com/ncar.esteticaauto/" target="_blank" rel="noopener noreferrer">Abrir Instagram</a>
+          <p class="section-intro intro-dark">
+            Registros reais de carros cuidados pela NCAR em Tremembé e Taubaté (<span translate="no">@ncar.esteticaauto</span>). Toque em qualquer foto para ampliar.
+          </p>
         </div>
 
-        <div class="bento-gallery">
-          <button class="gallery-card gallery-card-wide" type="button" data-lightbox-src="assets/work-bmw.webp" data-lightbox-caption="BMW Série 3 — Lavagem detalhada e acabamento externo em Tremembé">
-            <img src="assets/work-bmw.webp" alt="BMW Série 3 prata após lavagem detalhada NCAR" width="1000" height="920" loading="lazy" decoding="async">
-            <span class="gallery-caption">
-              <strong>BMW Série 3</strong>
-              <span>Acabamento externo e brilho no pôr do sol</span>
-            </span>
+        <div class="four-col-grid">
+          <button class="work-card" type="button" data-lightbox-src="assets/work-bmw.webp" data-lightbox-caption="BMW Série 3 — Lavagem detalhada e acabamento externo em Tremembé">
+            <div class="work-img-wrap">
+              <img src="assets/work-bmw.webp" alt="BMW Série 3 prata após acabamento da NCAR" width="1000" height="920" loading="lazy" decoding="async">
+            </div>
+            <span class="mono work-tag">EXTERIOR &amp; BRILHO</span>
+            <h3>BMW SÉRIE 3</h3>
+            <p>Lavagem detalhada completa, rodas escuras limpas e reflexo nítido na lataria prata.</p>
           </button>
 
-          <button class="gallery-card" type="button" data-lightbox-src="assets/work-nivus.webp" data-lightbox-caption="VW Nivus — Padrão NCAR em Tremembé e Taubaté">
-            <img src="assets/work-nivus.webp" alt="VW Nivus branco finalizado pela NCAR Estética Automotiva" width="1080" height="680" loading="lazy" decoding="async">
-            <span class="gallery-caption">
-              <strong>VW Nivus</strong>
-              <span>Branco limpo, grade e detalhes em dia</span>
-            </span>
+          <button class="work-card" type="button" data-lightbox-src="assets/work-nivus.webp" data-lightbox-caption="VW Nivus — Branco limpo, grade e acabamento NCAR">
+            <div class="work-img-wrap">
+              <img src="assets/work-nivus.webp" alt="VW Nivus branco finalizado pela NCAR Estética Automotiva" width="1080" height="680" loading="lazy" decoding="async">
+            </div>
+            <span class="mono work-tag">LAVAGEM DETALHADA</span>
+            <h3>VW NIVUS</h3>
+            <p>Branco descontaminado, detalhes de grade em dia e finalização uniforme nos plásticos.</p>
           </button>
 
-          <button class="gallery-card" type="button" data-lightbox-src="assets/work-golf.webp" data-lightbox-caption="VW Golf — Pintura preta espelhada com cuidado em cada detalhe">
-            <img src="assets/work-golf.webp" alt="VW Golf preto com reflexo espelhado na garagem após trabalho da NCAR" width="1000" height="860" loading="lazy" decoding="async">
-            <span class="gallery-caption">
-              <strong>VW Golf</strong>
-              <span>Profundidade e reflexo em pintura escura</span>
-            </span>
+          <button class="work-card" type="button" data-lightbox-src="assets/work-golf.webp" data-lightbox-caption="VW Golf — Pintura preta espelhada no padrão NCAR">
+            <div class="work-img-wrap">
+              <img src="assets/work-golf.webp" alt="VW Golf preto com reflexo espelhado após trabalho da NCAR" width="1000" height="860" loading="lazy" decoding="async">
+            </div>
+            <span class="mono work-tag">PINTURA ESCURA</span>
+            <h3>VW GOLF</h3>
+            <p>Profundidade e leitura de reflexo preservadas em pintura preta sem marcas circulares.</p>
+          </button>
+
+          <button class="work-card" type="button" data-lightbox-src="assets/work-onix.webp" data-lightbox-caption="Chevrolet Onix — Cuidado completo no atendimento NCAR">
+            <div class="work-img-wrap">
+              <img src="assets/work-onix.webp" alt="Chevrolet Onix preto finalizado pela NCAR" width="1000" height="860" loading="lazy" decoding="async">
+            </div>
+            <span class="mono work-tag">COMBO COMPLETO</span>
+            <h3>CHEVROLET ONIX</h3>
+            <p>Pintura preta com brilho vivo, vidros cristalinos e acabamento completo no detalhe.</p>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 6. COMO FUNCIONA (SEQUÊNCIA REAL 1-2-3) -->
-    <section class="section process-section" id="como-funciona">
+    <!-- 7. PRODUTOS E PROCESSO EM FUNDO ESCURO (4 COLUNAS) -->
+    <section class="products-section dark-surface" id="produtos" aria-labelledby="titulo-produtos">
       <div class="container">
-        <div class="section-head">
-          <h2>Do clique à garagem limpa em 3 passos.</h2>
-          <p class="section-sub">Sem formulários longos e sem ficar explicando tudo do zero no chat.</p>
+        <div class="section-header-split">
+          <div>
+            <p class="kicker mono">O QUE TOCA A SUA PINTURA</p>
+            <h2 class="display-lg" id="titulo-produtos">MÉTODO QUE PROTEGE.</h2>
+          </div>
+          <p class="section-intro">
+            Produtos pH neutro, microfibras limpas e processo escolhido etapa por etapa. Sem ácidos agressivos e sem silicone melado.
+          </p>
         </div>
 
-        <ol class="steps-grid">
-          <li class="step-card">
-            <span class="step-num mono">01</span>
-            <h3>Monte o pedido aqui</h3>
-            <p>Escolha o serviço, o porte do carro, sua cidade e o melhor horário para receber o atendimento.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-num mono">02</span>
-            <h3>Envie no Direct ou WhatsApp</h3>
-            <p>A mensagem já sai pronta e organizada. Um toque copia e abre direto a conversa com a NCAR.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-num mono">03</span>
-            <h3>A NCAR vai até você</h3>
-            <p>Horário confirmado, chegamos até a sua casa ou trabalho em Tremembé ou Taubaté com tudo pronto.</p>
-          </li>
-        </ol>
+        <div class="four-col-grid">
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="assets/detail-foam.webp" alt="Pré-lavagem com shampoo pH neutro" width="900" height="675" loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <span class="mono product-code">ETAPA 01 · LAVAGEM</span>
+              <h3>SHAMPOO PH NEUTRO</h3>
+              <p>Adere na sujeira, solta partículas pesadas e enxágua limpo sem agredir ceras ou verniz.</p>
+              <div class="tag-row">
+                <span>PH 7</span>
+                <span>SEGURO NO VERNIZ</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="assets/detail-wheel.webp" alt="Limpeza segura de rodas e cantos" width="900" height="675" loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <span class="mono product-code">ETAPA 02 · RODAS</span>
+              <h3>DESCONTAMINAÇÃO SEGURA</h3>
+              <p>Remove pó de freio e sujeira incrustada com pincéis de cerdas macias sem riscar a roda.</p>
+              <div class="tag-row">
+                <span>SEM ÁCIDO</span>
+                <span>CERDAS MACIAS</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="assets/detail-polish.webp" alt="Proteção e brilho de verniz" width="900" height="675" loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <span class="mono product-code">ETAPA 03 · PROTEÇÃO</span>
+              <h3>SELANTE DE BRILHO</h3>
+              <p>Forma película lisa que intensifica o reflexo, repele água e facilita as próximas lavagens.</p>
+              <div class="tag-row">
+                <span>HIDRORREPELENTE</span>
+                <span>TOQUE LISO</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="assets/detail-interior.webp" alt="Cuidado interno de bancos e painel" width="900" height="675" loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <span class="mono product-code">ETAPA 04 · CABINE</span>
+              <h3>CUIDADO DE PAINEL E COURO</h3>
+              <p>Limpa e condiciona com acabamento fosco natural de fábrica, sem deixar brilhoso nem pegajoso.</p>
+              <div class="tag-row">
+                <span>PROTEÇÃO UV</span>
+                <span>TOQUE SECO</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- 7. MONTADOR INTERATIVO DE AGENDAMENTO + INSTAGRAM DIRECT PRE-PRONTO -->
-    <section class="section booking-section" id="agendar">
+    <!-- 8. AGENDAMENTO EM 3 PASSOS -->
+    <section class="booking-section dark-surface" id="agendar" aria-labelledby="titulo-agendar">
       <div class="container">
-        <div class="section-head">
-          <h2>Monte seu agendamento agora.</h2>
-          <p class="section-sub">Personalize o atendimento abaixo. Sua mensagem para o Instagram <span translate="no">@ncar.esteticaauto</span> é montada em tempo real.</p>
+        <div class="section-header-split">
+          <div>
+            <p class="kicker mono">AGENDAMENTO DIRETO</p>
+            <h2 class="display-lg" id="titulo-agendar">AGENDE SEU HORÁRIO.</h2>
+          </div>
+          <p class="section-intro">
+            Escolha os serviços, o formato de atendimento e o melhor período. A mensagem sai pronta para enviar no WhatsApp ou Instagram da NCAR.
+          </p>
         </div>
 
-        <div class="booking-grid">
+        <div class="booking-layout">
           <form class="booking-form" id="booking-form" novalidate>
-            <fieldset class="form-group">
-              <legend>1. Qual serviço você procura?</legend>
-              <p class="field-hint">Você pode marcar mais de um serviço.</p>
-              <div class="option-grid" id="service-options">
-                <label class="choice-card">
+            <!-- PASSO 01 -->
+            <div class="booking-step">
+              <span class="mono step-kicker">PASSO 01</span>
+              <h3 class="step-heading">ESCOLHA OS SERVIÇOS</h3>
+              <p class="step-sub">Marque quantos quiser.</p>
+
+              <div class="service-check-grid" id="booking-services">
+                <label class="service-check-card">
                   <input type="checkbox" name="servico" value="Lavagem Detalhada" checked>
-                  <span class="choice-content">
+                  <img src="assets/detail-foam.webp" alt="" width="48" height="48">
+                  <span class="scc-text">
                     <strong>Lavagem Detalhada</strong>
-                    <small>Exterior, rodas, emblemas e acabamento</small>
+                    <small class="mono">~2 H</small>
                   </span>
+                  <span class="scc-box" aria-hidden="true"></span>
                 </label>
-                <label class="choice-card">
+
+                <label class="service-check-card">
                   <input type="checkbox" name="servico" value="Higienização Interna">
-                  <span class="choice-content">
+                  <img src="assets/detail-interior.webp" alt="" width="48" height="48">
+                  <span class="scc-text">
                     <strong>Higienização Interna</strong>
-                    <small>Bancos, painel, portas e carpetes</small>
+                    <small class="mono">~3 H</small>
                   </span>
+                  <span class="scc-box" aria-hidden="true"></span>
                 </label>
-                <label class="choice-card">
-                  <input type="checkbox" name="servico" value="Proteção e Brilho de Pintura">
-                  <span class="choice-content">
-                    <strong>Proteção e Brilho de Pintura</strong>
-                    <small>Realce do verniz e proteção externa</small>
+
+                <label class="service-check-card">
+                  <input type="checkbox" name="servico" value="Proteção e Realce de Pintura">
+                  <img src="assets/detail-polish.webp" alt="" width="48" height="48">
+                  <span class="scc-text">
+                    <strong>Proteção e Realce de Pintura</strong>
+                    <small class="mono">SOB AVALIAÇÃO</small>
                   </span>
+                  <span class="scc-box" aria-hidden="true"></span>
                 </label>
-                <label class="choice-card">
-                  <input type="checkbox" name="servico" value="Combo Completo a Domicílio">
-                  <span class="choice-content">
-                    <strong>Combo Completo a Domicílio</strong>
-                    <small>Lavagem detalhada + higienização interna</small>
+
+                <label class="service-check-card">
+                  <input type="checkbox" name="servico" value="Rodas, Pinças e Caixas">
+                  <img src="assets/detail-wheel.webp" alt="" width="48" height="48">
+                  <span class="scc-text">
+                    <strong>Rodas, Pinças e Caixas</strong>
+                    <small class="mono">~1H30</small>
                   </span>
+                  <span class="scc-box" aria-hidden="true"></span>
+                </label>
+
+                <label class="service-check-card">
+                  <input type="checkbox" name="servico" value="Revitalização de Faróis">
+                  <img src="assets/detail-headlight.webp" alt="" width="48" height="48">
+                  <span class="scc-text">
+                    <strong>Revitalização de Faróis</strong>
+                    <small class="mono">~1 H</small>
+                  </span>
+                  <span class="scc-box" aria-hidden="true"></span>
+                </label>
+
+                <label class="service-check-card">
+                  <input type="checkbox" name="servico" value="Limpeza Técnica de Motor">
+                  <img src="assets/detail-engine.webp" alt="" width="48" height="48">
+                  <span class="scc-text">
+                    <strong>Limpeza Técnica de Motor</strong>
+                    <small class="mono">~1 H</small>
+                  </span>
+                  <span class="scc-box" aria-hidden="true"></span>
                 </label>
               </div>
-              <p class="field-error" id="service-error" hidden>Selecione pelo menos um serviço para montar sua mensagem.</p>
-            </fieldset>
+              <p class="form-error" id="service-error" hidden>Selecione pelo menos um serviço ou escolha um nível abaixo.</p>
 
-            <fieldset class="form-group">
-              <legend>2. Qual o porte do veículo?</legend>
-              <div class="pill-row" role="radiogroup" aria-label="Porte do veículo">
-                <label class="pill-choice">
-                  <input type="radio" name="porte" value="Hatch" checked>
-                  <span>Hatch</span>
+              <p class="mono mini-label">OU ESCOLHA UM NÍVEL COMPLETO</p>
+              <div class="radio-pill-row" id="booking-packages">
+                <label class="radio-pill">
+                  <input type="radio" name="pacote" value="Serviços avulsos" checked>
+                  <span>Serviços avulsos</span>
                 </label>
-                <label class="pill-choice">
-                  <input type="radio" name="porte" value="Sedan">
-                  <span>Sedan</span>
+                <label class="radio-pill">
+                  <input type="radio" name="pacote" value="Essencial — Lavagem Detalhada">
+                  <span>Essencial</span>
                 </label>
-                <label class="pill-choice">
-                  <input type="radio" name="porte" value="SUV">
-                  <span>SUV</span>
+                <label class="radio-pill">
+                  <input type="radio" name="pacote" value="Combo NCAR — Interno + Externo">
+                  <span>Combo NCAR</span>
                 </label>
-                <label class="pill-choice">
-                  <input type="radio" name="porte" value="Picape">
-                  <span>Picape</span>
+                <label class="radio-pill">
+                  <input type="radio" name="pacote" value="Realce & Proteção — Sob avaliação">
+                  <span>Realce &amp; Proteção</span>
                 </label>
-                <label class="pill-choice">
-                  <input type="radio" name="porte" value="Moto">
-                  <span>Moto</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <div class="form-row-two">
-              <div class="form-group">
-                <label class="input-label" for="modelo-carro">Modelo do carro (opcional)</label>
-                <input class="text-input" type="text" id="modelo-carro" name="modelo" autocomplete="off" placeholder="Ex.: Nivus, Civic, Golf…">
-              </div>
-
-              <div class="form-group">
-                <label class="input-label" for="cidade-select">Cidade do atendimento</label>
-                <select class="select-input" id="cidade-select" name="cidade">
-                  <option value="Tremembé">Tremembé (a domicílio)</option>
-                  <option value="Taubaté">Taubaté (a domicílio)</option>
-                  <option value="Região do Vale do Paraíba">Outra cidade da região</option>
-                </select>
               </div>
             </div>
 
-            <div class="form-row-two">
-              <div class="form-group">
-                <label class="input-label" for="local-tipo">Local onde o carro estará</label>
-                <select class="select-input" id="local-tipo" name="localTipo">
-                  <option value="Casa / Garagem residencial">Casa / Garagem residencial</option>
-                  <option value="Condomínio">Condomínio</option>
-                  <option value="Local de trabalho">Local de trabalho</option>
-                </select>
+            <!-- PASSO 02 -->
+            <div class="booking-step">
+              <span class="mono step-kicker">PASSO 02</span>
+              <h3 class="step-heading">FORMATO, DATA E HORÁRIO</h3>
+              <p class="step-sub">Escolha como fica melhor para você e o período preferido.</p>
+
+              <p class="mono mini-label">COMO VOCÊ PREFERE O ATENDIMENTO?</p>
+              <div class="mode-radio-grid">
+                <label class="mode-radio-card">
+                  <input type="radio" name="modalidade" value="Atendimento a domicílio" checked>
+                  <span class="mr-dot" aria-hidden="true"></span>
+                  <span>
+                    <strong>A domicílio</strong>
+                    <small>A NCAR vai até sua casa ou trabalho</small>
+                  </span>
+                </label>
+                <label class="mode-radio-card">
+                  <input type="radio" name="modalidade" value="Serviço Leva e Traz (buscar e devolver o carro)">
+                  <span class="mr-dot" aria-hidden="true"></span>
+                  <span>
+                    <strong>Leva e Traz</strong>
+                    <small>Buscamos o carro e devolvemos pronto</small>
+                  </span>
+                </label>
+                <label class="mode-radio-card">
+                  <input type="radio" name="modalidade" value="No espaço NCAR (agendado)">
+                  <span class="mr-dot" aria-hidden="true"></span>
+                  <span>
+                    <strong>Espaço NCAR</strong>
+                    <small>Atendimento marcado no nosso espaço</small>
+                  </span>
+                </label>
               </div>
 
-              <div class="form-group">
-                <label class="input-label" for="bairro-input">Bairro (opcional)</label>
-                <input class="text-input" type="text" id="bairro-input" name="bairro" autocomplete="off" placeholder="Ex.: Centro, Independência…">
+              <div class="date-window-grid">
+                <div class="field-block">
+                  <label class="mono field-label" for="input-date">DIA PREFERIDO</label>
+                  <input class="dark-input" type="date" id="input-date" name="data">
+                </div>
+
+                <div class="field-block">
+                  <span class="mono field-label">PERÍODO</span>
+                  <div class="window-grid">
+                    <label class="mode-radio-card compact">
+                      <input type="radio" name="periodo" value="Manhã (08:30 – 11:00)">
+                      <span class="mr-dot" aria-hidden="true"></span>
+                      <span><strong>Manhã</strong><small class="mono">08:30 – 11:00</small></span>
+                    </label>
+                    <label class="mode-radio-card compact">
+                      <input type="radio" name="periodo" value="Meio-dia (11:00 – 14:00)">
+                      <span class="mr-dot" aria-hidden="true"></span>
+                      <span><strong>Meio-dia</strong><small class="mono">11:00 – 14:00</small></span>
+                    </label>
+                    <label class="mode-radio-card compact">
+                      <input type="radio" name="periodo" value="Tarde (14:00 – 17:00)" checked>
+                      <span class="mr-dot" aria-hidden="true"></span>
+                      <span><strong>Tarde</strong><small class="mono">14:00 – 17:00</small></span>
+                    </label>
+                    <label class="mode-radio-card compact">
+                      <input type="radio" name="periodo" value="Final da tarde / A combinar">
+                      <span class="mr-dot" aria-hidden="true"></span>
+                      <span><strong>A combinar</strong><small class="mono">FLEXÍVEL</small></span>
+                    </label>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="form-row-two">
-              <div class="form-group">
-                <label class="input-label" for="data-input">Dia preferido</label>
-                <input class="text-input" type="date" id="data-input" name="data">
+            <!-- PASSO 03 -->
+            <div class="booking-step">
+              <span class="mono step-kicker">PASSO 03</span>
+              <h3 class="step-heading">SEUS DADOS E CONFIRMAÇÃO</h3>
+              <p class="step-sub">Sem pagamento antecipado. Confirmamos o orçamento e o horário direto com você.</p>
+
+              <div class="inputs-two-col">
+                <div class="field-block">
+                  <label class="mono field-label" for="input-name">SEU NOME</label>
+                  <input class="dark-input" type="text" id="input-name" name="nome" autocomplete="given-name" placeholder="Como podemos te chamar?">
+                </div>
+
+                <div class="field-block">
+                  <label class="mono field-label" for="input-city">CIDADE</label>
+                  <select class="dark-input" id="input-city" name="cidade">
+                    <option value="Tremembé">Tremembé, SP</option>
+                    <option value="Taubaté">Taubaté, SP</option>
+                    <option value="Região do Vale do Paraíba">Outra cidade da região</option>
+                  </select>
+                </div>
+
+                <div class="field-block">
+                  <label class="mono field-label" for="input-car">VEÍCULO (MODELO / COR)</label>
+                  <input class="dark-input" type="text" id="input-car" name="carro" autocomplete="off" placeholder="Ex.: Golf preto, Nivus branco, SUV…">
+                </div>
+
+                <div class="field-block">
+                  <label class="mono field-label" for="input-neighborhood">BAIRRO (OPCIONAL)</label>
+                  <input class="dark-input" type="text" id="input-neighborhood" name="bairro" autocomplete="off" placeholder="Ex.: Centro, Independência…">
+                </div>
               </div>
 
-              <div class="form-group">
-                <label class="input-label" for="horario-select">Horário preferido</label>
-                <select class="select-input" id="horario-select" name="horario">
-                  <option value="08:30 (Manhã)">08:30 — Manhã</option>
-                  <option value="10:30 (Manhã)">10:30 — Manhã</option>
-                  <option value="14:00 (Tarde)" selected>14:00 — Tarde</option>
-                  <option value="16:30 (Final da tarde)">16:30 — Final da tarde</option>
-                  <option value="A combinar">A combinar</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row-two">
-              <div class="form-group">
-                <label class="input-label" for="nome-cliente">Seu nome (opcional)</label>
-                <input class="text-input" type="text" id="nome-cliente" name="nome" autocomplete="given-name" placeholder="Como podemos te chamar?">
+              <div class="field-block full-block">
+                <label class="mono field-label" for="input-notes">OBSERVAÇÕES (OPCIONAL)</label>
+                <textarea class="dark-input dark-textarea" id="input-notes" name="obs" rows="3" placeholder="Ex.: Mancha no banco, pelo de pet, preferência de horário…"></textarea>
               </div>
 
-              <div class="form-group">
-                <label class="input-label" for="obs-cliente">Algum detalhe importante? (opcional)</label>
-                <input class="text-input" type="text" id="obs-cliente" name="obs" autocomplete="off" placeholder="Ex.: Mancha no banco, carro preto…">
+              <div class="submit-row">
+                <a class="btn-cta btn-cta-lg" id="btn-submit-wa" href="https://wa.me/5512991852423" target="_blank" rel="noopener noreferrer">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span>Enviar pedido no WhatsApp</span>
+                </a>
+                <button class="btn-outline-dark" type="button" id="btn-submit-ig">Copiar e abrir Instagram</button>
               </div>
+              <p class="submit-note">Sem cobrança agora. Respondemos direto no seu WhatsApp ou Direct.</p>
             </div>
           </form>
 
-          <!-- PRÉVIA ESTILO DIRECT DO INSTAGRAM -->
-          <aside class="dm-preview-card" aria-label="Prévia da mensagem pronta para o Instagram">
-            <div class="dm-top">
-              <div class="dm-avatar" aria-hidden="true">NC</div>
-              <div class="dm-account">
-                <strong translate="no">@ncar.esteticaauto</strong>
-                <span>Mensagem pré-pronta para o Direct</span>
-              </div>
-              <span class="dm-live">Ao vivo</span>
+          <!-- SIDEBAR STICKY -->
+          <aside class="booking-sidebar" aria-label="Informações de contato e prévia da mensagem">
+            <div class="sidebar-info-block">
+              <span class="mono side-label">ATENDIMENTO</span>
+              <strong>Domicílio · Leva e Traz · Espaço NCAR</strong>
+              <p>Tremembé, Taubaté e região</p>
             </div>
 
-            <div class="dm-bubble-wrap">
-              <pre class="dm-message" id="message-preview" aria-live="polite"></pre>
+            <div class="sidebar-info-block">
+              <span class="mono side-label">NOVA LOJA FÍSICA</span>
+              <strong>Em breve na região</strong>
+              <p>Estrutura fixa própria a caminho</p>
             </div>
 
-            <p class="dm-helper">
-              Ao clicar em <strong>Enviar no Instagram</strong>, a mensagem acima é copiada automaticamente e o Direct da <span translate="no">@ncar.esteticaauto</span> abre pronto para você só colar e enviar.
-            </p>
+            <div class="sidebar-info-block">
+              <span class="mono side-label">WHATSAPP DIRETO</span>
+              <a class="side-link" href="https://wa.me/5512991852423" target="_blank" rel="noopener noreferrer">(12) 99185-2423</a>
+            </div>
 
-            <div class="dm-actions">
-              <button class="btn btn-instagram btn-lg" type="button" id="btn-send-ig">
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="2" width="20" height="20" rx="5"/>
-                  <circle cx="12" cy="12" r="4"/>
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-                </svg>
-                <span>Enviar no Instagram</span>
-              </button>
+            <div class="sidebar-info-block">
+              <span class="mono side-label">INSTAGRAM</span>
+              <a class="side-link" href="https://www.instagram.com/ncar.esteticaauto/" target="_blank" rel="noopener noreferrer" translate="no">@ncar.esteticaauto</a>
+            </div>
 
-              <div class="dm-actions-secondary">
-                <button class="btn btn-secondary" type="button" id="btn-copy-msg">Copiar mensagem</button>
-                <a class="btn btn-whatsapp" id="btn-send-wa" href="https://wa.me/5512991852423" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp</a>
+            <div class="live-summary-box">
+              <div class="live-summary-head mono">
+                <span>MENSAGEM PRONTA</span>
+                <button type="button" class="copy-mini" id="btn-copy-mini">COPIAR</button>
               </div>
+              <pre id="message-preview" aria-live="polite"></pre>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- 8. DÚVIDAS FREQUENTES -->
-    <section class="section faq-section" id="duvidas">
-      <div class="container faq-layout">
+    <!-- 9. CHAMADA FINAL -->
+    <section class="closing-cta-section dark-surface" aria-label="Chamada final NCAR">
+      <div class="container closing-grid">
         <div>
-          <h2>Perguntas comuns antes de agendar.</h2>
-          <p class="section-sub">Respostas diretas sobre como funciona o atendimento a domicílio em Tremembé e Taubaté.</p>
+          <p class="kicker mono">RESERVE SEU HORÁRIO</p>
+          <h2 class="display-xl">TRAGA ELE<br>SUJO.</h2>
+          <p class="closing-lead">
+            Escolha o horário e o jeito mais prático: vamos até você, buscamos no leva e traz ou recebemos no espaço NCAR. Você só precisa se apaixonar pelo carro de novo.
+          </p>
+          <div class="closing-actions">
+            <a class="btn-cta btn-cta-lg" href="#agendar">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Agendar agora</span>
+            </a>
+            <a class="btn-outline-dark" href="#niveis">
+              <span class="dot-sm" aria-hidden="true"></span>
+              <span>Ver níveis</span>
+            </a>
+          </div>
         </div>
 
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Quais cidades a NCAR atende a domicílio?</summary>
-            <p>Atendemos Tremembé, Taubaté e região próxima. Se o seu endereço ficar fora dessas duas cidades, informe o bairro no montador acima para confirmarmos a disponibilidade.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Como funciona o envio da mensagem pelo Instagram?</summary>
-            <p>O Instagram não permite preencher o texto automaticamente pela URL. Por isso, ao tocar em “Enviar no Instagram”, o site copia seu resumo completo (serviço, porte, local e horário) e abre o Direct da NCAR para você só colar e enviar.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Vocês atendem em apartamento ou condomínio?</summary>
-            <p>Sim, desde que o condomínio permita o serviço na vaga ou área destinada e haja acesso combinado. Marque “Condomínio” no agendamento para alinharmos os detalhes na confirmação.</p>
-          </details>
-          <details class="faq-item">
-            <summary>O valor varia conforme o porte e estado do veículo?</summary>
-            <p>Sim. Por isso o montador já envia o porte e o modelo do seu carro junto com o serviço desejado, agilizando o orçamento certinho logo na primeira resposta.</p>
-          </details>
+        <div class="closing-info">
+          <div>
+            <span class="mono side-label">MODALIDADES</span>
+            <strong>Domicílio · Leva e Traz · Espaço NCAR</strong>
+          </div>
+          <div>
+            <span class="mono side-label">REGIÃO</span>
+            <strong>Tremembé &amp; Taubaté, SP</strong>
+            <p>Nova loja física em breve.</p>
+          </div>
+          <div>
+            <span class="mono side-label">CONTATO</span>
+            <strong translate="no">@ncar.esteticaauto</strong>
+            <p>(12) 99185-2423</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong translate="no">NCAR Estética Automotiva</strong>
-        <p>Cuidado em cada detalhe &nbsp;&middot;&nbsp; Tremembé e Taubaté, SP</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://www.instagram.com/ncar.esteticaauto/" target="_blank" rel="noopener noreferrer" translate="no">@ncar.esteticaauto</a>
-        <a href="https://wa.me/5512991852423" target="_blank" rel="noopener noreferrer">WhatsApp (12) 99185-2423</a>
-        <a href="#agendar">Agendar</a>
-      </div>
-    </div>
-    <div class="container footer-note">
-      <p>Prévia conceitual interativa preparada pela Vantora Digital para a NCAR Estética Automotiva.</p>
+  <footer class="site-footer dark-surface">
+    <div class="container footer-bar mono">
+      <span>© 2026 NCAR ESTÉTICA AUTOMOTIVA</span>
+      <span>TREMEMBÉ &amp; TAUBATÉ · <a href="https://www.instagram.com/ncar.esteticaauto/" target="_blank" rel="noopener noreferrer" translate="no">@NCAR.ESTETICAAUTO</a></span>
     </div>
   </footer>
 
   <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada de trabalho da NCAR" hidden>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada NCAR" hidden>
     <div class="lightbox-backdrop" data-lightbox-close></div>
-    <div class="lightbox-dialog">
-      <button class="lightbox-close" type="button" aria-label="Fechar imagem" data-lightbox-close>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <div class="lightbox-box">
+      <button class="lightbox-close" type="button" aria-label="Fechar" data-lightbox-close>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M18 6 6 18M6 6l12 12"/>
         </svg>
       </button>
-      <img id="lightbox-img" src="" alt="">
+      <img id="lightbox-img" alt="">
       <p id="lightbox-caption"></p>
     </div>
   </div>
 
-  <!-- TOAST (SONNER-INSPIRED) -->
+  <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js" defer></script>

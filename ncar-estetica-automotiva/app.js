@@ -1,350 +1,355 @@
 (() => {
   'use strict';
 
-  const INSTAGRAM_DM_URL = 'https://ig.me/m/ncar.esteticaauto';
   const WHATSAPP_NUMBER = '5512991852423';
+  const INSTAGRAM_URL = 'https://www.instagram.com/ncar.esteticaauto/';
 
-  // 1. Mobile navigation drawer
-  const menuToggle = document.querySelector('.menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
+  /* ========================================================================
+     1. MENU MOBILE
+     ======================================================================== */
+  const navToggle = document.querySelector('.nav-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
 
-  const closeMenu = () => {
-    if (!menuToggle || !mobileMenu) return;
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Abrir menu');
-    mobileMenu.hidden = true;
-  };
+  if (navToggle && mobileDrawer) {
+    const closeMenu = () => {
+      navToggle.setAttribute('aria-expanded', 'false');
+      mobileDrawer.hidden = true;
+    };
 
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('click', () => {
-      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', String(!expanded));
-      menuToggle.setAttribute('aria-label', expanded ? 'Abrir menu' : 'Fechar menu');
-      mobileMenu.hidden = expanded;
+    navToggle.addEventListener('click', () => {
+      const open = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!open));
+      mobileDrawer.hidden = open;
     });
 
-    mobileMenu.querySelectorAll('a').forEach((link) => {
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeMenu);
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileDrawer.hidden) closeMenu();
+    });
   }
 
-  // 2. Interactive before/after comparison slider (pointer capture + keyboard)
-  const compareStage = document.querySelector('[data-compare]');
-  if (compareStage) {
-    const clipEl = compareStage.querySelector('[data-compare-clip]');
-    const handleEl = compareStage.querySelector('[data-compare-handle]');
-    let currentPct = 52;
-    let dragging = false;
+  /* ========================================================================
+     2. HERO INTERATIVO 4 ESTÁGIOS (SCROLL + CLIQUE + ARRASTE)
+     ======================================================================== */
+  const heroTrack = document.getElementById('hero-track');
+  const heroViewport = document.getElementById('hero-viewport');
+  const imgFoam = document.getElementById('hero-img-foam');
+  const imgRinse = document.getElementById('hero-img-rinse');
+  const imgClean = document.getElementById('hero-img-clean');
+  const scanner = document.getElementById('hero-scanner');
+  const scannerPillText = document.getElementById('scanner-pill-text');
+  const heroHeadline = document.getElementById('hero-headline');
+  const heroProgressFill = document.getElementById('hero-progress-fill');
+  const heroStepBtns = Array.from(document.querySelectorAll('[data-hero-step]'));
 
-    const applyPct = (pct) => {
-      const clamped = Math.max(8, Math.min(92, pct));
-      currentPct = Math.round(clamped);
-      if (clipEl) clipEl.style.clipPath = `inset(0 ${100 - currentPct}% 0 0)`;
-      if (handleEl) {
-        handleEl.style.left = `${currentPct}%`;
-        handleEl.setAttribute('aria-valuenow', String(currentPct));
-      }
-    };
+  const HERO_STAGES = [
+    { headline: 'VOLTE A SE APAIXONAR PELO SEU CARRO.', pill: '01 SUJO' },
+    { headline: 'ESPUMA ATIVA SOLTA CADA GRÃO DE SUJEIRA.', pill: '02 ESPUMA' },
+    { headline: 'ENXÁGUE SEGURO SEM RISCAR O VERNIZ.', pill: '03 ENXÁGUE' },
+    { headline: 'BRILHO EM QUE VOCÊ SE ENXERGA.', pill: '04 BRILHO NCAR' },
+  ];
 
-    const updateFromClientX = (clientX) => {
-      const rect = compareStage.getBoundingClientRect();
-      if (!rect.width) return;
-      const pct = ((clientX - rect.left) / rect.width) * 100;
-      applyPct(pct);
-    };
+  let currentHeadlineIndex = 0;
+  let manualOverride = false;
+  let heroProgress = 0;
 
-    compareStage.addEventListener('pointerdown', (e) => {
-      if (dragging) return;
-      dragging = true;
-      compareStage.setPointerCapture(e.pointerId);
-      updateFromClientX(e.clientX);
+  function renderHeroProgress(p) {
+    const clamped = Math.max(0, Math.min(1, p));
+    heroProgress = clamped;
+
+    // 3 transições suaves: [0..0.333] dirty->foam, [0.333..0.666] foam->rinse, [0.666..1] rinse->clean
+    const seg1 = Math.max(0, Math.min(1, clamped / 0.3333));
+    const seg2 = Math.max(0, Math.min(1, (clamped - 0.3333) / 0.3333));
+    const seg3 = Math.max(0, Math.min(1, (clamped - 0.6666) / 0.3334));
+
+    if (imgFoam) imgFoam.style.clipPath = `inset(0 ${(1 - seg1) * 100}% 0 0)`;
+    if (imgRinse) imgRinse.style.clipPath = `inset(0 ${(1 - seg2) * 100}% 0 0)`;
+    if (imgClean) imgClean.style.clipPath = `inset(0 ${(1 - seg3) * 100}% 0 0)`;
+
+    let activeSegPos = 0;
+    let stageIndex = 0;
+    let pillLabel = '02 ESPUMA';
+    let showBeam = false;
+
+    if (clamped < 0.3333) {
+      activeSegPos = seg1 * 100;
+      stageIndex = seg1 > 0.55 ? 1 : 0;
+      pillLabel = '02 ESPUMA';
+      showBeam = seg1 > 0.015 && seg1 < 0.985;
+    } else if (clamped < 0.6666) {
+      activeSegPos = seg2 * 100;
+      stageIndex = seg2 > 0.55 ? 2 : 1;
+      pillLabel = '03 ENXÁGUE';
+      showBeam = seg2 > 0.015 && seg2 < 0.985;
+    } else {
+      activeSegPos = seg3 * 100;
+      stageIndex = seg3 > 0.5 ? 3 : 2;
+      pillLabel = '04 BRILHO NCAR';
+      showBeam = seg3 > 0.015 && seg3 < 0.985;
+    }
+
+    if (scanner) {
+      scanner.style.left = `${activeSegPos}%`;
+      scanner.classList.toggle('is-visible', showBeam);
+    }
+    if (scannerPillText) scannerPillText.textContent = pillLabel;
+    if (heroProgressFill) heroProgressFill.style.width = `${clamped * 100}%`;
+
+    if (stageIndex !== currentHeadlineIndex && heroHeadline) {
+      currentHeadlineIndex = stageIndex;
+      heroHeadline.textContent = HERO_STAGES[stageIndex].headline;
+    }
+
+    heroStepBtns.forEach((btn, idx) => {
+      btn.classList.toggle('is-active', idx === stageIndex);
     });
+  }
 
-    compareStage.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      updateFromClientX(e.clientX);
-    });
+  function updateHeroFromScroll() {
+    if (!heroTrack || manualOverride) return;
+    const rect = heroTrack.getBoundingClientRect();
+    const scrollable = heroTrack.offsetHeight - window.innerHeight;
+    if (scrollable <= 0) return;
+    const progress = -rect.top / scrollable;
+    renderHeroProgress(progress);
+  }
 
-    const stopDrag = () => {
-      dragging = false;
-    };
-
-    compareStage.addEventListener('pointerup', stopDrag);
-    compareStage.addEventListener('pointercancel', stopDrag);
-
-    if (handleEl) {
-      handleEl.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          applyPct(currentPct - 5);
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          applyPct(currentPct + 5);
-        } else if (e.key === 'Home') {
-          e.preventDefault();
-          applyPct(8);
-        } else if (e.key === 'End') {
-          e.preventDefault();
-          applyPct(92);
-        }
+  let scrollRaf = 0;
+  window.addEventListener('scroll', () => {
+    manualOverride = false;
+    if (!scrollRaf) {
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        updateHeroFromScroll();
       });
     }
+  }, { passive: true });
 
-    applyPct(52);
+  // Clique direto nos 4 passos
+  heroStepBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.heroStep || 0);
+      const targetProgress = idx / 3;
+      if (heroTrack) {
+        const scrollable = heroTrack.offsetHeight - window.innerHeight;
+        const targetY = heroTrack.offsetTop + scrollable * targetProgress;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+      renderHeroProgress(targetProgress);
+    });
+  });
+
+  // Arraste horizontal direto no palco hero
+  if (heroViewport) {
+    let draggingHero = false;
+    const applyPointerHero = (clientX) => {
+      const rect = heroViewport.getBoundingClientRect();
+      const xRatio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      manualOverride = true;
+      renderHeroProgress(xRatio);
+    };
+
+    heroViewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a')) return;
+      draggingHero = true;
+      heroViewport.setPointerCapture(e.pointerId);
+      applyPointerHero(e.clientX);
+    });
+    heroViewport.addEventListener('pointermove', (e) => {
+      if (!draggingHero) return;
+      applyPointerHero(e.clientX);
+    });
+    heroViewport.addEventListener('pointerup', () => { draggingHero = false; });
+    heroViewport.addEventListener('pointercancel', () => { draggingHero = false; });
   }
 
-  // 3. Service tabs
-  const serviceTabs = Array.from(document.querySelectorAll('[data-service-tab]'));
-  const servicePanels = Array.from(document.querySelectorAll('.service-panel'));
+  renderHeroProgress(0.08);
 
-  const activateTab = (tabId) => {
-    serviceTabs.forEach((tab) => {
-      const active = tab.dataset.serviceTab === tabId;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', String(active));
-    });
-    servicePanels.forEach((panel) => {
-      const active = panel.id === `panel-${tabId}`;
-      panel.classList.toggle('is-active', active);
-      panel.hidden = !active;
-    });
-  };
-
-  serviceTabs.forEach((tab) => {
-    tab.addEventListener('click', () => activateTab(tab.dataset.serviceTab));
-  });
-
-  // 4. Lightbox for real NCAR works
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCaption = document.getElementById('lightbox-caption');
-  let lastFocused = null;
-
-  const closeLightbox = () => {
-    if (!lightbox || lightbox.hidden) return;
-    lightbox.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocused && typeof lastFocused.focus === 'function') {
-      lastFocused.focus();
-    }
-  };
-
-  document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!lightbox || !lightboxImg || !lightboxCaption) return;
-      lastFocused = btn;
-      lightboxImg.src = btn.dataset.lightboxSrc || '';
-      lightboxImg.alt = btn.dataset.lightboxCaption || 'Trabalho NCAR Estética Automotiva';
-      lightboxCaption.textContent = btn.dataset.lightboxCaption || '';
-      lightbox.hidden = false;
-      document.body.style.overflow = 'hidden';
-      const closeBtn = lightbox.querySelector('.lightbox-close');
-      if (closeBtn) closeBtn.focus();
-    });
-  });
-
-  document.querySelectorAll('[data-lightbox-close]').forEach((el) => {
-    el.addEventListener('click', closeLightbox);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeLightbox();
-      closeMenu();
-    }
-  });
-
-  // 5. Toast feedback (Sonner-style)
-  const toastEl = document.getElementById('toast');
-  let toastTimer = null;
-
-  const showToast = (text) => {
-    if (!toastEl) return;
-    toastEl.textContent = text;
-    toastEl.hidden = false;
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 4200);
-  };
-
-  // 6. Booking configurator + live Instagram DM & WhatsApp message builder
+  /* ========================================================================
+     3. AGENDAMENTO INTERATIVO + LINKS WHATSAPP / INSTAGRAM
+     ======================================================================== */
   const form = document.getElementById('booking-form');
-  const previewEl = document.getElementById('message-preview');
-  const serviceErrorEl = document.getElementById('service-error');
-  const dataInput = document.getElementById('data-input');
-  const btnSendIg = document.getElementById('btn-send-ig');
-  const btnCopyMsg = document.getElementById('btn-copy-msg');
-  const btnSendWa = document.getElementById('btn-send-wa');
+  const msgPreview = document.getElementById('message-preview');
+  const serviceError = document.getElementById('service-error');
+  const btnSubmitWa = document.getElementById('btn-submit-wa');
+  const btnSubmitIg = document.getElementById('btn-submit-ig');
+  const btnCopyMini = document.getElementById('btn-copy-mini');
+  const dateInput = document.getElementById('input-date');
 
-  // Set default date to tomorrow in local browser timezone
-  if (dataInput && !dataInput.value) {
+  // Definir data padrão para amanhã
+  if (dateInput && !dateInput.value) {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    const yyyy = tomorrow.getFullYear();
-    const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
-    const dd = String(tomorrow.getDate()).padStart(2, '0');
-    dataInput.min = `${yyyy}-${mm}-${dd}`;
-    dataInput.value = `${yyyy}-${mm}-${dd}`;
+    const iso = tomorrow.toISOString().split('T')[0];
+    dateInput.value = iso;
+    dateInput.min = new Date().toISOString().split('T')[0];
   }
 
-  const formatDatePt = (iso) => {
-    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return 'A combinar';
-    const [y, m, d] = iso.split('-').map(Number);
-    const dt = new Date(y, m - 1, d);
-    try {
-      return new Intl.DateTimeFormat('pt-BR', {
-        weekday: 'short',
-        day: '2-digit',
-        month: '2-digit',
-      }).format(dt);
-    } catch {
-      return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
-    }
-  };
+  function formatDateBR(iso) {
+    if (!iso || !iso.includes('-')) return 'A combinar';
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${y}`;
+  }
 
-  const getSelectedServices = () => {
-    if (!form) return [];
-    return Array.from(form.querySelectorAll('input[name="servico"]:checked')).map((el) => el.value);
-  };
-
-  const buildMessage = () => {
-    const services = getSelectedServices();
-    const porte = form?.querySelector('input[name="porte"]:checked')?.value || 'Hatch';
-    const modelo = (document.getElementById('modelo-carro')?.value || '').trim();
-    const cidade = document.getElementById('cidade-select')?.value || 'Tremembé';
-    const localTipo = document.getElementById('local-tipo')?.value || 'Casa / Garagem residencial';
-    const bairro = (document.getElementById('bairro-input')?.value || '').trim();
-    const dataFmt = formatDatePt(dataInput?.value || '');
-    const horario = document.getElementById('horario-select')?.value || 'A combinar';
-    const nome = (document.getElementById('nome-cliente')?.value || '').trim();
-    const obs = (document.getElementById('obs-cliente')?.value || '').trim();
-
-    const greeting = nome
-      ? `Olá, pessoal da NCAR! Aqui é ${nome}. Quero agendar um atendimento:`
-      : 'Olá, pessoal da NCAR! Vi o site de vocês e quero agendar um atendimento:';
-
-    const servicoTxt = services.length ? services.join(' + ') : 'A definir';
-    const veiculoTxt = modelo ? `${porte} (${modelo})` : porte;
-    const localTxt = bairro ? `${cidade} — ${bairro} (${localTipo})` : `${cidade} (${localTipo})`;
+  function buildMessage() {
+    if (!form) return '';
+    const services = Array.from(form.querySelectorAll('input[name="servico"]:checked')).map((el) => el.value);
+    const pkg = form.querySelector('input[name="pacote"]:checked')?.value || 'Serviços avulsos';
+    const modalidade = form.querySelector('input[name="modalidade"]:checked')?.value || 'Atendimento a domicílio';
+    const periodo = form.querySelector('input[name="periodo"]:checked')?.value || 'A combinar';
+    const data = formatDateBR(dateInput?.value);
+    const nome = document.getElementById('input-name')?.value.trim();
+    const cidade = document.getElementById('input-city')?.value || 'Tremembé';
+    const carro = document.getElementById('input-car')?.value.trim();
+    const bairro = document.getElementById('input-neighborhood')?.value.trim();
+    const obs = document.getElementById('input-notes')?.value.trim();
 
     const lines = [
-      greeting,
+      nome ? `Olá, NCAR! Meu nome é ${nome} e quero agendar um atendimento:` : 'Olá, NCAR! Quero agendar um atendimento:',
       '',
-      `• Serviço: ${servicoTxt}`,
-      `• Veículo: ${veiculoTxt}`,
-      `• Local: ${localTxt}`,
-      `• Dia e horário preferido: ${dataFmt}, ${horario}`,
     ];
 
-    if (obs) {
-      lines.push(`• Observação: ${obs}`);
+    if (pkg && pkg !== 'Serviços avulsos') {
+      lines.push(`• Nível: ${pkg}`);
+    }
+    if (services.length > 0) {
+      lines.push(`• Serviços: ${services.join(', ')}`);
+    } else if (pkg === 'Serviços avulsos') {
+      lines.push('• Serviços: A definir na avaliação');
     }
 
-    lines.push('', 'Vocês têm disponibilidade nesse horário? Qual fica o valor certinho?');
+    lines.push(`• Atendimento: ${modalidade}`);
+    lines.push(`• Cidade: ${cidade}${bairro ? ` (${bairro})` : ''}`);
+    if (carro) lines.push(`• Veículo: ${carro}`);
+    lines.push(`• Dia e período: ${data} · ${periodo}`);
+    if (obs) lines.push(`• Observações: ${obs}`);
+    lines.push('', 'Pode me passar o orçamento e a disponibilidade?');
+
     return lines.join('\n');
-  };
+  }
 
-  const updatePreview = () => {
-    const services = getSelectedServices();
-    if (serviceErrorEl) {
-      serviceErrorEl.hidden = services.length > 0;
-    }
-    const msg = buildMessage();
-    if (previewEl) {
-      previewEl.textContent = msg;
-    }
-    if (btnSendWa) {
-      btnSendWa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    }
-  };
+  function syncBookingUI() {
+    if (!form) return;
+    const services = form.querySelectorAll('input[name="servico"]:checked');
+    const pkg = form.querySelector('input[name="pacote"]:checked')?.value || 'Serviços avulsos';
+    const valid = services.length > 0 || pkg !== 'Serviços avulsos';
+    if (serviceError) serviceError.hidden = valid;
 
-  const copyText = async (text) => {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return true;
+    const text = buildMessage();
+    if (msgPreview) msgPreview.textContent = text;
+    if (btnSubmitWa) {
+      btnSubmitWa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+  }
+
+  if (form) {
+    form.addEventListener('input', syncBookingUI);
+    form.addEventListener('change', syncBookingUI);
+    syncBookingUI();
+  }
+
+  // Botões nos cards de pacotes e serviços selecionam automaticamente e rolam pro agendamento
+  document.querySelectorAll('[data-choose-package]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pkgName = btn.dataset.choosePackage;
+      const radio = form?.querySelector(`input[name="pacote"][value="${pkgName}"]`);
+      if (radio) {
+        radio.checked = true;
+        syncBookingUI();
       }
-    } catch {
-      // Fallback below
-    }
+      document.getElementById('agendar')?.scrollIntoView({ behavior: 'smooth' });
+      showToast(`Nível selecionado: ${pkgName.split('—')[0].trim()}`);
+    });
+  });
+
+  document.querySelectorAll('[data-select-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const srvName = btn.dataset.selectService;
+      const cb = form?.querySelector(`input[name="servico"][value="${srvName}"]`);
+      if (cb) {
+        cb.checked = true;
+        syncBookingUI();
+      }
+      document.getElementById('agendar')?.scrollIntoView({ behavior: 'smooth' });
+      showToast(`Serviço adicionado: ${srvName}`);
+    });
+  });
+
+  async function copyText(text) {
     try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
       const ta = document.createElement('textarea');
       ta.value = text;
-      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
-      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
       const ok = document.execCommand('copy');
-      document.body.removeChild(ta);
+      ta.remove();
       return ok;
-    } catch {
-      return false;
     }
-  };
-
-  if (form) {
-    form.addEventListener('input', updatePreview);
-    form.addEventListener('change', updatePreview);
   }
 
-  // Buttons from Services section pre-select the service and jump smoothly to booking
-  document.querySelectorAll('[data-pick-service]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetName = btn.dataset.pickService;
-      if (form && targetName) {
-        const boxes = Array.from(form.querySelectorAll('input[name="servico"]'));
-        boxes.forEach((box) => {
-          box.checked = box.value === targetName;
-        });
-        updatePreview();
-      }
-      const agendar = document.getElementById('agendar');
-      if (agendar) agendar.scrollIntoView({ behavior: 'smooth' });
-      showToast(`“${targetName}” selecionado no seu agendamento.`);
+  btnCopyMini?.addEventListener('click', async () => {
+    await copyText(buildMessage());
+    showToast('Mensagem copiada! Só colar no WhatsApp ou Direct.');
+  });
+
+  btnSubmitIg?.addEventListener('click', async () => {
+    await copyText(buildMessage());
+    showToast('Resumo copiado! Abrindo Instagram @ncar.esteticaauto…');
+    window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer');
+  });
+
+  /* ========================================================================
+     4. LIGHTBOX DOS TRABALHOS REAIS
+     ======================================================================== */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+
+  document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = trigger.dataset.lightboxSrc || '';
+      lightboxImg.alt = trigger.dataset.lightboxCaption || 'Trabalho real NCAR';
+      if (lightboxCaption) lightboxCaption.textContent = trigger.dataset.lightboxCaption || '';
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
     });
   });
 
-  if (btnCopyMsg) {
-    btnCopyMsg.addEventListener('click', async () => {
-      if (getSelectedServices().length === 0) {
-        if (serviceErrorEl) serviceErrorEl.hidden = false;
-        showToast('Selecione pelo menos um serviço antes de copiar.');
-        return;
-      }
-      const msg = buildMessage();
-      const ok = await copyText(msg);
-      if (ok) {
-        const original = btnCopyMsg.textContent;
-        btnCopyMsg.textContent = 'Mensagem copiada!';
-        showToast('Mensagem copiada. Agora é só colar no Instagram da NCAR.');
-        setTimeout(() => {
-          btnCopyMsg.textContent = original;
-        }, 2000);
-      } else {
-        showToast('Selecione e copie o texto da prévia acima.');
-      }
-    });
-  }
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  };
 
-  if (btnSendIg) {
-    btnSendIg.addEventListener('click', async () => {
-      if (getSelectedServices().length === 0) {
-        if (serviceErrorEl) serviceErrorEl.hidden = false;
-        showToast('Escolha pelo menos um serviço antes de abrir o Instagram.');
-        return;
-      }
-      const msg = buildMessage();
-      const copied = await copyText(msg);
-      showToast(
-        copied
-          ? 'Mensagem copiada! Abrindo o Direct da @ncar.esteticaauto — é só colar e enviar.'
-          : 'Abrindo o Direct da @ncar.esteticaauto. Copie a mensagem na prévia ao lado.'
-      );
-      window.open(INSTAGRAM_DM_URL, '_blank', 'noopener,noreferrer');
-    });
-  }
+  lightbox?.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+    el.addEventListener('click', closeLightbox);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox();
+  });
 
-  updatePreview();
+  /* ========================================================================
+     5. TOAST
+     ======================================================================== */
+  const toastEl = document.getElementById('toast');
+  let toastTimer = 0;
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toastEl.hidden = true;
+    }, 3200);
+  }
 })();
